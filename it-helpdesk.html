@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Agent IT Helpdesk — Disha Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="playbook.css">
+<style>
+  /* scene 1 — ticket ping-pong */
+  .pingpong{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .team{flex:1;background:var(--bg);border-radius:12px;padding:12px 6px;text-align:center;font-size:13px;font-weight:600}
+  .ticket{font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:6px 10px;border-radius:8px;animation:bounce 2.4s ease-in-out infinite}
+  @keyframes bounce{0%,100%{transform:translateX(-70px)}50%{transform:translateX(70px)}}
+  .wait{font-size:13px;color:var(--muted)}
+
+  /* scene 3 — router */
+  .router{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .req{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;min-height:42px;transition:opacity .3s}
+  .parent{background:var(--ink);color:#fff;border-radius:16px;padding:12px 18px;font-weight:600;font-size:14px}
+  .specs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .spec{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:12.5px;font-weight:600;transition:all .3s}
+  .spec.lit{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-3px)}
+
+  /* scene 5 — lesson */
+  .vs{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .vs .tile b{font-size:14px}
+  .vs .tile:first-child{border-top:3px solid var(--teal)}
+  .vs .tile:last-child{border-top:3px solid var(--accent)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a href="./">← Portfolio</a>
+  <span>Project 04 · Playbook</span>
+</div>
+
+<div class="stage">
+  <div class="bars" id="bars"></div>
+  <div class="screen">
+
+    <!-- 1 Problem -->
+    <section class="scene" data-dur="6000">
+      <div class="kicker">The problem</div>
+      <h2>A new joiner's IT setup bounces between teams.</h2>
+      <p class="sub">Accounts, licences, a laptop: each one is a separate ticket, and someone has to keep chasing.</p>
+      <div class="fill">
+        <div class="pingpong r d1">
+          <div class="team">HR</div>
+          <div class="ticket">Ticket #</div>
+          <div class="team">IT</div>
+        </div>
+        <div class="wait r d2">…still waiting on day one</div>
+      </div>
+    </section>
+
+    <!-- 2 Idea -->
+    <section class="scene" data-dur="6500">
+      <div class="kicker">The idea</div>
+      <h2>A front-desk agent that knows who to send it to.</h2>
+      <p class="sub">One parent agent understands the request, then hands it to a specialist agent that does the work.</p>
+      <div class="fill">
+        <div class="flow">
+          <div class="node r d1"><b>Employee request</b><span>Plain language, in chat</span></div>
+          <div class="arrow r d1"></div>
+          <div class="node hot r d2"><b>Helpdesk agent</b><span>Understands and routes</span></div>
+          <div class="arrow r d2"></div>
+          <div class="node warm r d3"><b>Specialist agent</b><span>Does the job, reports back</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Routing demo -->
+    <section class="scene" data-dur="9000">
+      <div class="kicker">Watch it route</div>
+      <h2>Each request lands with the right specialist.</h2>
+      <div class="fill">
+        <div class="router">
+          <div class="req" id="req">…</div>
+          <div class="arrow"></div>
+          <div class="parent">Helpdesk agent</div>
+          <div class="specs">
+            <div class="spec" data-k="0">Provisioning</div>
+            <div class="spec" data-k="1">Access</div>
+            <div class="spec" data-k="2">Software</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Provisioning -->
+    <section class="scene" data-dur="7500">
+      <div class="kicker">Zoom in</div>
+      <h2>The provisioning agent sets up a new hire.</h2>
+      <div class="fill">
+        <div class="steps">
+          <div class="step r d1"><span class="n">1</span>Reads the onboarding details<em>Input</em></div>
+          <div class="step r d2"><span class="n">2</span>Works out the IT the role needs<em>Decide</em></div>
+          <div class="step r d3"><span class="n">3</span>Records it in the tracker<em>SharePoint</em></div>
+          <div class="step r d4"><span class="n">4</span>Confirms back to the requester<em>Done</em></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Lesson -->
+    <section class="scene" data-dur="7500">
+      <div class="kicker">What I learned</div>
+      <h2>Multi-agent isn't always the answer.</h2>
+      <div class="fill">
+        <div class="vs">
+          <div class="tile r d1"><b>Worth it when…</b><span>tasks are truly different, owned by different teams, and need their own tools and rules.</span></div>
+          <div class="tile r d2"><b>Overkill when…</b><span>one agent with well-organised instructions and tools can do the job more simply.</span></div>
+        </div>
+        <div class="note r d3">Pick the simplest design that works</div>
+      </div>
+    </section>
+
+    <!-- 6 Stack -->
+    <section class="scene" data-dur="7000">
+      <div class="kicker">Built with</div>
+      <div class="fill outcome">
+        <div class="big r d1" style="font-size:44px">Microsoft Foundry</div>
+        <h2 class="r d2">+ Copilot Studio + SharePoint</h2>
+        <p class="r d3">Built step by step as an internal tool, and a hands-on way to learn multi-agent design properly.</p>
+        <a class="cta r d4" href="./#projects">See more projects</a>
+      </div>
+    </section>
+
+  </div>
+  <div class="controls">
+    <button id="prev">← Back</button>
+    <span class="count" id="count"></span>
+    <button id="play" class="play">Pause</button>
+    <button id="next">Next →</button>
+  </div>
+</div>
+
+<script>
+  // routing demo on scene 3 (index 2)
+  (function(){
+    const reqs=[['"New joiner starts Monday, please set up IT"',0],['"I can\'t get into the finance folder"',1],['"I need a design software licence"',2]];
+    const req=document.getElementById('req'),specs=[...document.querySelectorAll('.spec')];
+    let timers=[];
+    document.addEventListener('scene',e=>{
+      timers.forEach(clearTimeout);timers=[];specs.forEach(s=>s.classList.remove('lit'));req.textContent='…';
+      if(e.detail!==2)return;
+      reqs.forEach(([t,k],i)=>{
+        timers.push(setTimeout(()=>{specs.forEach(s=>s.classList.remove('lit'));req.textContent=t;},600+i*2700));
+        timers.push(setTimeout(()=>specs[k].classList.add('lit'),1600+i*2700));
+      });
+    });
+  })();
+</script>
+<script src="playbook.js"></script>
+</body>
+</html>
