@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Voice Agent for Healthcare Claims — Disha Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ee; --ink:#1c1b22; --muted:#5d5a66; --line:#e3ddd3;
+    --card:#fff; --accent:#d9572b; --accent-soft:#fbe7de;
+    --teal:#1f6f6b; --teal-soft:#dcefed;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  .top{width:100%;max-width:560px;padding:16px 20px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+  .top a{color:var(--muted);text-decoration:none}
+  .top a:hover{color:var(--ink)}
+  .stage{width:100%;max-width:560px;padding:14px 20px 20px;flex:1;display:flex;flex-direction:column}
+  .bars{display:flex;gap:5px;margin-bottom:18px}
+  .bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+  .bar i{display:block;height:100%;width:0;background:var(--ink)}
+  .screen{position:relative;flex:1;min-height:560px;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+  .scene{position:absolute;inset:0;padding:34px 28px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .45s}
+  .scene.on{opacity:1;pointer-events:auto}
+  .kicker{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  h2{font-family:Fraunces,serif;font-size:30px;line-height:1.15;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin-top:12px;font-size:16px;line-height:1.55}
+  .fill{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;margin-top:20px}
+
+  /* reveal helper */
+  .r{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+  .scene.on .r{opacity:1;transform:none}
+  .scene.on .d1{transition-delay:.5s}.scene.on .d2{transition-delay:1.3s}.scene.on .d3{transition-delay:2.1s}
+  .scene.on .d4{transition-delay:2.9s}.scene.on .d5{transition-delay:3.7s}.scene.on .d6{transition-delay:4.5s}
+
+  /* scene 1 – problem */
+  .hold{width:100%;background:var(--bg);border-radius:18px;padding:20px;text-align:center}
+  .hold .clock{font-family:Fraunces,serif;font-size:44px}
+  .hold small{color:var(--muted)}
+  .music{display:flex;gap:4px;justify-content:center;margin-top:12px;height:26px;align-items:end}
+  .music span{width:5px;background:var(--muted);border-radius:3px;animation:eq 1s infinite ease-in-out}
+  .music span:nth-child(2){animation-delay:.2s}.music span:nth-child(3){animation-delay:.4s}.music span:nth-child(4){animation-delay:.1s}.music span:nth-child(5){animation-delay:.3s}
+  @keyframes eq{0%,100%{height:6px}50%{height:24px}}
+  .pile{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:320px}
+  .pile span{font-size:12px;background:var(--accent-soft);color:var(--accent);padding:5px 9px;border-radius:7px;font-weight:600}
+
+  /* scene 2 – agent dials */
+  .orb{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2a184,var(--accent));display:grid;place-items:center;color:#fff;font-weight:600;position:relative}
+  .orb::before,.orb::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:ring 2s infinite}
+  .orb::after{animation-delay:1s}
+  @keyframes ring{0%{transform:scale(.85);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+  .dialing{font-size:14px;color:var(--muted)}
+  .dialing b{color:var(--ink)}
+
+  /* scene 3 – call */
+  .chat{width:100%;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:84%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.45}
+  .msg.ai{background:var(--ink);color:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.rep{background:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+  .msg small{display:block;font-size:11px;opacity:.65;margin-bottom:3px;font-weight:600}
+
+  /* scene 4 – guardrails */
+  .rails{width:100%;display:grid;gap:10px}
+  .rail{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:14px}
+  .rail .ic{width:32px;height:32px;flex:none;border-radius:10px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:700}
+  .rail b{display:block;font-size:15px}
+  .rail span{font-size:13.5px;color:var(--muted)}
+
+  /* scene 5 – result */
+  .result{width:100%;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden}
+  .result header{background:var(--ink);color:#fff;padding:12px 16px;font-size:13px;font-weight:600;display:flex;justify-content:space-between}
+  .row{display:flex;justify-content:space-between;padding:11px 16px;border-top:1px solid var(--line);font-size:14px}
+  .row span:first-child{color:var(--muted)}
+  .pill{background:var(--teal-soft);color:var(--teal);font-weight:600;padding:2px 9px;border-radius:99px;font-size:13px}
+  .extras{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .extras span{font-size:13px;border:1px solid var(--line);padding:5px 11px;border-radius:8px}
+
+  /* scene 6 – architecture */
+  .flow{width:100%;display:flex;flex-direction:column;align-items:center;gap:0}
+  .node{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:center}
+  .node b{display:block;font-size:15px}
+  .node span{font-size:12.5px;color:var(--muted)}
+  .node.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .node.hot span{color:#c9c6d1}
+  .arrow{height:22px;width:2px;background:var(--accent);position:relative}
+  .arrow::after{content:"";position:absolute;bottom:-2px;left:-4px;border:5px solid transparent;border-top-color:var(--accent)}
+  .azure{font-size:12px;color:var(--teal);font-weight:600;margin-top:4px}
+
+  /* scene 7 – outcome */
+  .big{font-family:Fraunces,serif;font-size:64px;line-height:1;color:var(--accent)}
+  .outcome{text-align:center}
+  .outcome p{color:var(--muted);margin-top:8px}
+  .cta{display:inline-block;margin-top:22px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
+
+  .controls{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .controls button{background:none;border:1.5px solid var(--ink);border-radius:10px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+  .controls button.play{background:var(--ink);color:#fff}
+  .controls .count{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a href="./">← Portfolio</a>
+  <span style="color:var(--muted)">Project 01 · Playbook</span>
+</div>
+
+<div class="stage">
+  <div class="bars" id="bars"></div>
+
+  <div class="screen" id="screen">
+
+    <!-- 1 Problem -->
+    <section class="scene">
+      <div class="kicker">The problem</div>
+      <h2>Every unpaid claim means a phone call to the insurer.</h2>
+      <p class="sub">Billing teams spend hours on hold just to ask one question: "What's the status of this claim?"</p>
+      <div class="fill">
+        <div class="hold r d1">
+          <div class="clock" id="clock">00:00</div>
+          <small>on hold with the insurer…</small>
+          <div class="music"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="pile r d2">
+          <span>Claim pending</span><span>Claim pending</span><span>Denied?</span><span>Claim pending</span><span>Missing info?</span><span>Claim pending</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 Agent -->
+    <section class="scene">
+      <div class="kicker">The idea</div>
+      <h2>Let an AI voice agent make the call.</h2>
+      <p class="sub">It picks up a claim from the queue, dials the insurer and talks to the representative like a trained biller would.</p>
+      <div class="fill">
+        <div class="orb r d1">AI Agent</div>
+        <div class="dialing r d2">Calling insurer about <b>claim #A-1042</b>…</div>
+      </div>
+    </section>
+
+    <!-- 3 Conversation -->
+    <section class="scene">
+      <div class="kicker">On the call</div>
+      <h2>A natural, real-time conversation.</h2>
+      <div class="fill">
+        <div class="chat">
+          <div class="msg ai r d1"><small>AI agent</small>Hi, I'm calling on behalf of the provider to check the status of a claim.</div>
+          <div class="msg rep r d2"><small>Insurer rep</small>Sure, can I have the claim number and date of service?</div>
+          <div class="msg ai r d3"><small>AI agent</small>Of course. It's A-1042, date of service March 3rd.</div>
+          <div class="msg rep r d4"><small>Insurer rep</small>That claim is processed. Payment is scheduled for next week.</div>
+          <div class="msg ai r d5"><small>AI agent</small>Great. Could I get a reference number for this call?</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Guardrails -->
+    <section class="scene">
+      <div class="kicker">Built for healthcare</div>
+      <h2>Safe by design, not by luck.</h2>
+      <div class="fill">
+        <div class="rails">
+          <div class="rail r d1"><div class="ic">1</div><div><b>Guardrails</b><span>Sticks to the claim. Won't guess, give advice or go off script.</span></div></div>
+          <div class="rail r d2"><div class="ic">2</div><div><b>Handles interruptions</b><span>Stops talking when the rep talks, just like a person.</span></div></div>
+          <div class="rail r d3"><div class="ic">3</div><div><b>HIPAA-ready</b><span>Runs inside the client's own Azure, so patient data stays with them.</span></div></div>
+          <div class="rail r d4"><div class="ic">4</div><div><b>Human in the loop</b><span>Unclear outcomes are flagged for a person to review.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Result -->
+    <section class="scene">
+      <div class="kicker">After the call</div>
+      <h2>The answer lands in the system, not a sticky note.</h2>
+      <div class="fill">
+        <div class="result r d1">
+          <header><span>Claim #A-1042</span><span>Call complete</span></header>
+          <div class="row"><span>Status</span><span class="pill">Processed</span></div>
+          <div class="row"><span>Payment</span><span>Scheduled next week</span></div>
+          <div class="row"><span>Call reference</span><span>Captured</span></div>
+          <div class="row"><span>Next action</span><span>None needed</span></div>
+        </div>
+        <div class="extras r d2"><span>Transcript</span><span>Recording</span><span>Call history</span></div>
+      </div>
+    </section>
+
+    <!-- 6 Architecture -->
+    <section class="scene">
+      <div class="kicker">Under the hood</div>
+      <h2>How it's built.</h2>
+      <div class="fill">
+        <div class="flow">
+          <div class="node r d1"><b>Claims queue</b><span>Claims that need follow-up</span></div>
+          <div class="arrow r d1"></div>
+          <div class="node hot r d2"><b>Voice agent</b><span>Azure Voice Live · real-time GPT voice model</span></div>
+          <div class="arrow r d2"></div>
+          <div class="node r d3"><b>Live call</b><span>Speech-to-speech, interruption handling</span></div>
+          <div class="arrow r d3"></div>
+          <div class="node r d4"><b>Backend + database</b><span>Python services · results, transcripts, recordings</span></div>
+          <div class="azure r d5">All inside the client's Azure tenant</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Outcome -->
+    <section class="scene">
+      <div class="kicker">Where it landed</div>
+      <div class="fill outcome">
+        <div class="big r d1">2 clients</div>
+        <h2 class="r d2">signed on after live demos</h2>
+        <p class="r d3">Demoed with live browser calls to several US healthcare providers.<br>Now in development for two of them.</p>
+        <a class="cta r d4" href="./#projects">See more projects</a>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <button id="prev">← Back</button>
+    <span class="count" id="count"></span>
+    <button id="play" class="play">Pause</button>
+    <button id="next">Next →</button>
+  </div>
+</div>
+
+<script>
+  const scenes=[...document.querySelectorAll('.scene')];
+  const DUR=[6000,5500,8500,7000,6500,7500,8000];
+  const bars=document.getElementById('bars');
+  scenes.forEach((_,i)=>{const b=document.createElement('div');b.className='bar';b.innerHTML='<i></i>';b.onclick=()=>go(i);bars.appendChild(b)});
+  const fills=[...bars.querySelectorAll('i')];
+  let cur=0,start=0,elapsed=0,playing=true,raf;
+
+  function go(i){
+    cur=Math.max(0,Math.min(scenes.length-1,i));
+    scenes.forEach((s,j)=>s.classList.toggle('on',j===cur));
+    fills.forEach((f,j)=>f.style.width=j<cur?'100%':'0');
+    document.getElementById('count').textContent=(cur+1)+' / '+scenes.length;
+    elapsed=0;start=performance.now();
+  }
+  function tick(now){
+    if(playing){
+      const t=elapsed+(now-start);
+      fills[cur].style.width=Math.min(100,t/DUR[cur]*100)+'%';
+      if(t>=DUR[cur]){
+        if(cur<scenes.length-1)go(cur+1);
+        else{playing=false;document.getElementById('play').textContent='Replay';}
+      }
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  function togglePlay(){
+    const btn=document.getElementById('play');
+    if(!playing&&cur===scenes.length-1&&btn.textContent==='Replay'){go(0);playing=true;btn.textContent='Pause';return;}
+    if(playing){elapsed+=performance.now()-start;playing=false;btn.textContent='Play';}
+    else{start=performance.now();playing=true;btn.textContent='Pause';}
+  }
+  document.getElementById('prev').onclick=()=>go(cur-1);
+  document.getElementById('next').onclick=()=>go(cur+1);
+  document.getElementById('play').onclick=togglePlay;
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key===' '){e.preventDefault();togglePlay();}});
+
+  // hold clock on scene 1
+  let secs=0;setInterval(()=>{if(cur===0){secs+=37;const m=Math.floor(secs/60)%60,s=secs%60;document.getElementById('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}else secs=0;},250);
+
+  go(0);requestAnimationFrame(tick);
+</script>
+</body>
+</html>

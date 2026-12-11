@@ -72,6 +72,8 @@
   .explainers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
   .ex{background:var(--ink);color:#fff;border-radius:18px;padding:26px;text-decoration:none;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}
   .ex:hover{transform:translateY(-3px)}
+  .ex.soon{opacity:.75;cursor:default}
+  .ex.soon:hover{transform:none}
   .ex small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f2a184;font-weight:600}
   .ex h4{font-family:Fraunces,serif;font-size:22px;line-height:1.25;margin-top:10px}
   .ex span{font-size:14px;color:#c9c6d1;margin-top:14px}
@@ -115,12 +117,12 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">AI Automation Lead · Noida, India</span>
+    <span class="eyebrow">GenAI &amp; Agentic Automation Lead · Noida, India</span>
     <h1>I turn slow business processes into <em>AI agents, voice bots and automations</em> that actually ship.</h1>
     <p>10 years in automation, from enterprise RPA at global banks to agentic and voice AI for healthcare and lending. I lead a small team that takes ideas from whiteboard to client demo.</p>
     <div class="stats">
       <div><strong>10 yrs</strong><span>in automation</span></div>
-      <div><strong>2 of 3</strong><span>pitched products approved by clients</span></div>
+      <div><strong>50+</strong><span>production bots delivered</span></div>
       <div><strong>Healthcare + Banking</strong><span>domains</span></div>
     </div>
     <div class="cta">
@@ -143,22 +145,22 @@
       <article class="card">
         <div>
           <div class="num">01</div>
-          <span class="tag live">Approved by 2 clients · Rollout 2027</span>
+          <span class="tag live">In development for 2 clients</span>
           <h3>AI Voice Agent for Healthcare Claims</h3>
           <p class="hook">A voice agent that makes the insurance follow-up calls billing teams spend hours on.</p>
-          <a class="watch" href="#">Watch the 60-sec explainer</a>
+          <a class="watch" href="voice-agent.html">Play the 1-minute playbook</a>
         </div>
         <div class="story">
           <div class="beat"><b>Problem</b><span>Billing staff spend hours on hold with insurers just to ask "where is this claim?"</span></div>
           <div class="beat"><b>Built</b><span>A voice agent that makes the call, asks the right questions and logs the claim status back into the system.</span></div>
-          <div class="beat"><b>Result</b><span>Demoed live to several healthcare clients. Two approved it, and the project starts in 2027.</span></div>
+          <div class="beat"><b>Result</b><span>Demoed with live browser calls to several US healthcare providers. Two signed on, and it is now in development for them.</span></div>
           <div class="chips">
-            <span class="chip">Natural voice calls</span>
+            <span class="chip">Real-time speech-to-speech</span>
             <span class="chip">Guardrails on what it can say</span>
             <span class="chip">HIPAA-ready design</span>
             <span class="chip">Runs in client's own Azure</span>
           </div>
-          <p class="stack"><strong>Stack:</strong> Python · Azure Communication Services · Azure OpenAI · ElevenLabs</p>
+          <p class="stack"><strong>Stack:</strong> Python · Azure Voice Live · real-time GPT voice models · ElevenLabs</p>
         </div>
       </article>
 
@@ -169,7 +171,6 @@
           <span class="tag live">Won a lending client</span>
           <h3>Unified AI Platform for Lending</h3>
           <p class="hook">One place for a bank to run its RPA bots, AI agents and voice agents.</p>
-          <a class="watch" href="#">Watch the 60-sec explainer</a>
         </div>
         <div class="story">
           <div class="beat"><b>Problem</b><span>Banks run bots, AI tools and call centres in separate silos, with no single view.</span></div>
@@ -178,9 +179,9 @@
           <div class="chips">
             <span class="chip">RPA + agents + voice together</span>
             <span class="chip">Voice agent for borrower calls</span>
-            <span class="chip">Built in a short sprint</span>
+            <span class="chip">Human-in-the-loop + audit trail</span>
           </div>
-          <p class="stack"><strong>Stack:</strong> Python · Streamlit · Azure · ElevenLabs · RPA</p>
+          <p class="stack"><strong>Stack:</strong> Python · LLM agents · MCP · UiPath · ElevenLabs · AWS</p>
         </div>
       </article>
 
@@ -191,7 +192,6 @@
           <span class="tag rd">R&amp;D prototype</span>
           <h3>Patient-to-Payment Agentic Platform</h3>
           <p class="hook">AI agents across the healthcare revenue cycle, built to keep patient data away from the AI.</p>
-          <a class="watch" href="#">Watch the 60-sec explainer</a>
         </div>
         <div class="story">
           <div class="beat"><b>Problem</b><span>Denied claims pile up because someone has to read each document and fix it across several portals.</span></div>
@@ -213,7 +213,6 @@
           <span class="tag live">Internal tool</span>
           <h3>Multi-Agent IT Helpdesk</h3>
           <p class="hook">A front-desk agent that routes each IT request to the right specialist agent.</p>
-          <a class="watch" href="#">Watch the 60-sec explainer</a>
         </div>
         <div class="story">
           <div class="beat"><b>Problem</b><span>Setting up IT for a new joiner meant tickets and follow-ups across several teams.</span></div>
@@ -240,7 +239,7 @@
           <div class="beat"><b>Legal</b><span>Automated clause negotiation in Word contracts between the bank and its clients.</span></div>
           <div class="beat"><b>Team</b><span>Ran UiPath training sessions for other teams.</span></div>
           <div class="chips">
-            <span class="chip">High-volume lending bots</span>
+            <span class="chip">50+ production bots</span>
             <span class="chip">Document automation</span>
           </div>
           <p class="stack"><strong>Stack:</strong> UiPath · Python · Multiple RPA tools</p>
@@ -255,17 +254,17 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>AI, explained visually</h2>
-      <p>Short interactive explainers I made on AI concepts. Click one to play it.</p>
+      <p>Short interactive explainers I made on AI concepts.</p>
     </div>
     <div class="explainers">
-      <a class="ex" href="#">
+      <div class="ex soon">
         <div><small>Explainer · 01</small><h4>Why MCP came after APIs</h4></div>
-        <span>Play it ↗</span>
-      </a>
-      <a class="ex" href="#">
+        <span>Coming soon</span>
+      </div>
+      <div class="ex soon">
         <div><small>Explainer · 02</small><h4>Multi-agent vs folder structure</h4></div>
-        <span>Play it ↗</span>
-      </a>
+        <span>Coming soon</span>
+      </div>
     </div>
   </div>
 </section>
@@ -287,8 +286,8 @@
     <h2>Let's build something</h2>
     <p>Open to Forward Deployed Engineer and GenAI lead roles.</p>
     <div class="cta" style="justify-content:center">
-      <a class="btn primary" href="mailto:your.email@example.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
+      <a class="btn primary" href="mailto:dishasng@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/dishasng/">LinkedIn</a>
     </div>
   </div>
 </div>
