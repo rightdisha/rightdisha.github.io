@@ -11,8 +11,8 @@
   /* scene 1 — ticket ping-pong */
   .pingpong{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
   .team{flex:1;background:var(--bg);border-radius:12px;padding:12px 6px;text-align:center;font-size:13px;font-weight:600}
-  .ticket{font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:6px 10px;border-radius:8px;animation:bounce 2.4s ease-in-out infinite}
-  @keyframes bounce{0%,100%{transform:translateX(-70px)}50%{transform:translateX(70px)}}
+  .ticket{position:relative;z-index:2;flex:none;font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:6px 10px;border-radius:8px;animation:bounce 2.4s ease-in-out infinite}
+  @keyframes bounce{0%,100%{transform:translateX(-36px)}50%{transform:translateX(36px)}}
   .wait{font-size:13px;color:var(--muted)}
 
   /* scene 3 — router */
