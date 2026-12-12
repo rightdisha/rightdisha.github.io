@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Disha Singh — AI Solutions Architect Portfolio</title>
+<meta name="claude:search" content="Personal portfolio site for an AI solutions architect. Visitors read a career timeline, play one-minute project stories, ask a cartoon avatar questions and flip cards showing strengths with proof. Warm cream background, serif headings and orange accents, like a personal resume website.">
 <meta name="description" content="Disha Singh builds AI agents, voice AI and intelligent automation for banking and healthcare.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -120,9 +121,10 @@
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#">Disha<span>.</span></a>
+    <a class="logo" href="#">Disha</a>
     <div class="nav-right">
       <ul class="nav-links">
+        <li><a href="#why">Why me</a></li>
         <li><a href="#journey">Journey</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -148,14 +150,211 @@
   </div>
 </header>
 
+<!-- ===== WHY HIRE ME ===== -->
+<style>
+  #why{padding-top:20px}
+  .meet{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+  .meet-av{position:relative;background:var(--accent-soft);border-radius:20px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+  .meet-av svg{width:100%;height:100%}
+  .wave{transform-origin:96px 128px;animation:wave 2.4s ease-in-out infinite}
+  @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(-16deg)}20%,40%{transform:rotate(10deg)}}
+  .blink{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+  .bob{animation:bob 3s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .hi{position:absolute;top:14px;left:14px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px}
+  .bubble{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-height:150px;font-size:17px;line-height:1.55}
+  .bubble::before{content:"";position:absolute;left:-9px;top:34px;width:16px;height:16px;background:var(--bg);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+  .bubble b{color:var(--accent)}
+  .who{font-size:13px;font-weight:600;color:var(--teal);margin-bottom:6px}
+  .dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:4px;animation:dot 1s infinite}
+  .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .q{font:inherit;font-size:14px;font-weight:500;padding:10px 14px;min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:all .15s}
+  .q:hover{border-color:var(--ink)}
+  .q.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .q:focus-visible,.flip:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+  .plus-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:44px 0 18px}
+  .plus-head h3{font-family:Fraunces,serif;font-size:26px}
+  .plus-head p{font-size:14px;color:var(--muted)}
+  .plus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .flip{perspective:1000px;height:300px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;border-radius:20px}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.3,1);transform-style:preserve-3d}
+  .flip:hover .flip-in,.flip.on .flip-in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:20px;display:flex;flex-direction:column}
+  .front{background:var(--card);border:1px solid var(--line)}
+  .front .av{width:116px;height:116px;border-radius:50%;margin-bottom:12px}
+  .front h4{font-family:Fraunces,serif;font-size:21px;line-height:1.2}
+  .front p{font-size:14px;color:var(--muted);margin-top:6px}
+  .front .turn{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--accent)}
+  .back{background:var(--ink);color:#fff;transform:rotateY(180deg);justify-content:center;gap:10px}
+  .back small{font-size:12.5px;font-weight:600;color:#f2a184}
+  .back p{font-size:15px;line-height:1.55;color:#e6e3ec}
+  .back strong{color:#fff}
+
+  .ifs{margin-top:44px;background:var(--teal);color:#fff;border-radius:24px;padding:30px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center}
+  .ifs h3{font-family:Fraunces,serif;font-size:28px;line-height:1.15}
+  .ifs ul{list-style:none;display:grid;gap:10px}
+  .ifs li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border-radius:12px;padding:11px 14px;font-size:15px;opacity:0;transform:translateX(16px);transition:all .5s ease}
+  .ifs li.in{opacity:1;transform:none}
+  .tick{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center}
+  .tick svg{width:14px;height:14px}
+  .tick path{stroke:var(--teal);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .4s ease .25s}
+  .ifs li.in .tick path{stroke-dashoffset:0}
+
+  @media (max-width:820px){
+    .meet{grid-template-columns:1fr}
+    .meet-av{max-width:260px;margin:0 auto;width:100%}
+    .bubble::before{display:none}
+    .plus{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ifs{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){ .plus{grid-template-columns:1fr} .flip{height:270px} }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ifs li{opacity:1;transform:none}}
+</style>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Why hire me</h2>
+      <p>The projects show what I built. This is the person behind them. Cartoon me will take your questions.</p>
+    </div>
+
+    <div class="meet">
+      <div class="meet-av">
+        <span class="hi">Hi, I'm Disha 👋</span>
+        <svg viewBox="0 0 200 200" aria-label="Illustrated avatar of Disha waving">
+          <g class="bob">
+            <!-- body -->
+            <path d="M48 200 C48 150 72 138 100 138 C128 138 152 150 152 200Z" fill="#1f6f6b"/>
+            <path d="M88 138 L100 156 L112 138Z" fill="#fbe7de"/>
+            <!-- waving arm -->
+            <g class="wave">
+              <path d="M138 150 C150 140 156 120 152 100" stroke="#1f6f6b" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <circle cx="152" cy="94" r="10" fill="#b9785a"/>
+            </g>
+            <rect x="92" y="118" width="16" height="22" rx="6" fill="#b9785a"/>
+            <!-- hair back -->
+            <path d="M58 84 C56 46 78 30 100 30 C124 30 146 46 142 86 C142 112 136 132 128 136 L72 136 C64 132 58 112 58 84Z" fill="#2b1d1a"/>
+            <!-- face -->
+            <ellipse cx="100" cy="88" rx="32" ry="36" fill="#c88a68"/>
+            <!-- fringe -->
+            <path d="M66 84 C64 54 84 44 102 44 C122 44 138 58 134 84 C126 66 110 58 92 62 C80 65 72 74 66 84Z" fill="#2b1d1a"/>
+            <circle cx="100" cy="30" r="15" fill="#2b1d1a"/>
+            <!-- glasses-free eyes -->
+            <ellipse class="blink" cx="88" cy="90" rx="3.6" ry="4.2" fill="#1c1b22"/>
+            <ellipse class="blink" cx="112" cy="90" rx="3.6" ry="4.2" fill="#1c1b22"/>
+            <circle cx="80" cy="102" r="5" fill="#d9572b" opacity=".22"/>
+            <circle cx="120" cy="102" r="5" fill="#d9572b" opacity=".22"/>
+            <path d="M89 104 Q100 114 111 104" stroke="#1c1b22" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="68" cy="100" r="3.5" fill="#d9572b"/><circle cx="132" cy="100" r="3.5" fill="#d9572b"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="bubble" aria-live="polite">
+          <div class="who">Disha says</div>
+          <div id="ans"></div>
+        </div>
+        <div class="qs" id="qs" role="group" aria-label="Ask Disha a question"></div>
+      </div>
+    </div>
+
+    <div class="plus-head">
+      <h3>My plus points</h3>
+      <p>Hover or tap a card to see the proof.</p>
+    </div>
+    <div class="plus" id="plus"></div>
+
+    <div class="ifs">
+      <h3>Hire me if your team needs someone who…</h3>
+      <ul id="ifs"></ul>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+  const QA=[
+    ["Why should we hire you?","I bring two things that rarely come together: <b>10 years of shipping automation inside global banks</b>, and hands-on work building <b>AI agents and voice AI</b> today. I can sit with a client, shape the solution, build the prototype and lead the team that delivers it."],
+    ["What are you best at?","Turning a slow business process into a <b>working demo, fast</b>. Ask for \"AI for insurance follow-up calls\" and you get a voice agent making live calls in the browser, not a slide deck."],
+    ["How do you lead?","Small team, high ownership. I <b>lead 3 engineers</b>, interview new hires, mentor, and review every piece of work. I still write code, so I never ask the team for something I couldn't build myself."],
+    ["How do you work with clients?","I'm the person in the room who can explain the business value <b>and</b> answer the hard technical question. I led the technical pitch that <b>won a US lending client</b>."],
+    ["What role are you after?","AI solutions architect, forward deployed engineer or GenAI lead. Somewhere I'm <b>close to customers and close to the code</b>."]
+  ];
+  const qs=document.getElementById('qs'), ans=document.getElementById('ans');
+  qs.innerHTML=QA.map((q,i)=>`<button class="q" data-i="${i}">${q[0]}</button>`).join('');
+  let timer;
+  function ask(i){
+    qs.querySelectorAll('.q').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+    clearTimeout(timer);
+    ans.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
+    timer=setTimeout(()=>{ans.innerHTML=QA[i][1]},matchMedia('(prefers-reduced-motion:reduce)').matches?0:700);
+  }
+  qs.addEventListener('click',e=>{const b=e.target.closest('.q'); if(b) ask(+b.dataset.i)});
+  ask(0);
+
+  // avatar with a prop per card
+  const S='#c88a68',H='#2b1d1a';
+  const head=(top)=>`
+    <path d="M28 120 C28 94 44 84 60 84 C76 84 92 94 92 120Z" fill="${top}"/>
+    <rect x="54" y="72" width="12" height="14" rx="4" fill="#b9785a"/>
+    <path d="M36 52 C35 30 48 22 60 22 C74 22 86 30 84 54 C84 70 80 82 74 84 L46 84 C40 82 36 70 36 52Z" fill="${H}"/>
+    <ellipse cx="60" cy="54" rx="19" ry="22" fill="${S}"/>
+    <path d="M40 52 C39 34 51 28 61 28 C73 28 82 36 80 52 C75 41 66 37 55 39 C48 41 43 46 40 52Z" fill="${H}"/>
+    <circle cx="60" cy="22" r="9" fill="${H}"/>
+    <ellipse class="blink" cx="53" cy="56" rx="2.3" ry="2.7" fill="#1c1b22"/>
+    <ellipse class="blink" cx="67" cy="56" rx="2.3" ry="2.7" fill="#1c1b22"/>
+    <path d="M54 64 Q60 70 66 64" stroke="#1c1b22" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const props={
+    pitch:`<rect x="82" y="30" width="32" height="26" rx="3" fill="#fff" stroke="#1c1b22" stroke-width="2"/><path d="M87 50 L94 44 L100 47 L109 36" stroke="#d9572b" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="98" y1="56" x2="98" y2="66" stroke="#1c1b22" stroke-width="2"/>`,
+    prod:`<g transform="translate(92 24) rotate(35)"><path d="M0 -14 C7 -6 7 6 4 12 L-4 12 C-7 6 -7 -6 0 -14Z" fill="#fff" stroke="#1c1b22" stroke-width="2"/><circle cx="0" cy="-2" r="3" fill="#1f6f6b"/><path d="M-3 13 L0 21 L3 13Z" fill="#d9572b"/></g>`,
+    domain:`<g transform="translate(8 16)"><path d="M0 10 L12 2 L24 10Z" fill="#1c1b22"/><rect x="3" y="11" width="3" height="10" fill="#1c1b22"/><rect x="10.5" y="11" width="3" height="10" fill="#1c1b22"/><rect x="18" y="11" width="3" height="10" fill="#1c1b22"/><rect x="0" y="21" width="24" height="3" fill="#1c1b22"/></g><g transform="translate(90 18)"><rect width="22" height="22" rx="5" fill="#fff" stroke="#1c1b22" stroke-width="2"/><path d="M11 5 V17 M5 11 H17" stroke="#d9572b" stroke-width="3.5" stroke-linecap="round"/></g>`,
+    voice:`<path d="M38 52 C38 26 82 26 82 52" stroke="#1c1b22" stroke-width="4" fill="none"/><rect x="33" y="48" width="9" height="14" rx="4" fill="#1c1b22"/><rect x="78" y="48" width="9" height="14" rx="4" fill="#1c1b22"/><path d="M82 60 C82 70 74 72 66 70" stroke="#1c1b22" stroke-width="2.5" fill="none"/><circle cx="65" cy="70" r="3" fill="#d9572b"/><g stroke="#d9572b" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M96 46 Q101 54 96 62"/><path d="M103 40 Q111 54 103 68"/></g>`,
+    lead:`<g transform="translate(-6 58) scale(.5)"><circle cx="60" cy="54" r="18" fill="#a8705a"/><path d="M40 52 C40 34 80 34 80 52 C74 42 46 42 40 52Z" fill="#1c1b22"/><path d="M28 120 C28 94 44 84 60 84 C76 84 92 94 92 120Z" fill="#d9572b"/></g><g transform="translate(66 58) scale(.5)"><circle cx="60" cy="54" r="18" fill="#e0a88a"/><path d="M42 50 C42 30 80 30 78 50 C70 40 50 40 42 50Z" fill="#5a3a2a"/><path d="M28 120 C28 94 44 84 60 84 C76 84 92 94 92 120Z" fill="#5d5a66"/></g>`,
+    calm:`<g transform="translate(88 70)"><path d="M0 0 H18 L16 20 H2Z" fill="#fff" stroke="#1c1b22" stroke-width="2"/><path d="M18 5 C25 5 25 13 17 13" stroke="#1c1b22" stroke-width="2" fill="none"/><path d="M6 -4 Q9 -9 6 -14 M12 -4 Q15 -9 12 -14" stroke="#5d5a66" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><g transform="translate(14 20)"><circle cx="11" cy="11" r="11" fill="#fff" stroke="#1c1b22" stroke-width="2"/><path d="M11 5 V11 L15 14" stroke="#d9572b" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`
+  };
+  const av=(p,bg,top)=>`<svg class="av" viewBox="0 0 120 120" style="background:${bg}" aria-hidden="true"><g>${head(top)}</g>${props[p]}</svg>`;
+
+  const PLUS=[
+    ["pitch","#fbe7de","#1f6f6b","Idea to demo, fast","I sketch it on Monday and you can click through it soon after.","In R&D","I shape ideas into client-specific solutions. Our group has pitched 3 so far; I personally led the technical pitch for the one that <strong>won a US lending client</strong>, and that prototype is now shown to other clients."],
+    ["prod","#dcefed","#d9572b","Production-proof","I know the difference between a cool demo and a system that survives Monday morning.","Track record","<strong>50+ production bots</strong> for JP Morgan Chase, Citi and KeyBank: loan workflows, document AI, contract clause negotiation. Real users, real audits, real edge cases."],
+    ["domain","#f3eadb","#1f6f6b","Speaks bank and hospital","Lending, claims, denials: I already know the jargon and the rules.","Domain depth","Banking and financial services for 8+ years, plus 3 healthcare projects. I design with <strong>HIPAA and patient-data privacy</strong> in mind from day one, not as an afterthought."],
+    ["voice","#fbe7de","#5d5a66","Builds AI that talks back","Voice agents that hold a real conversation, interruptions and all.","Voice AI","Built a healthcare claims voice agent on Azure Voice Live that makes insurance follow-up calls. Demoed live to clients and <strong>approved by 2 of them</strong>; delivery starts in 2027."],
+    ["lead","#dcefed","#1f6f6b","A lead who still codes","I can review your pull request and your project plan in the same hour.","Leadership","I <strong>lead a team of 3 engineers</strong>: hiring interviews, mentoring, reviewing work. At JP Morgan I ran training sessions for other teams. Hands-on in Python, FastAPI, React, Azure and AWS."],
+    ["calm","#f3eadb","#d9572b","Calm in a crunch","When the deadline is real, I get quieter and faster.","Under pressure","During the <strong>2020 lockdown</strong>, working from home, I built automation for JP Morgan Chase's small-business relief lending, when businesses needed the money moving."]
+  ];
+  const plus=document.getElementById('plus');
+  plus.innerHTML=PLUS.map(([p,bg,top,t,s,k,proof])=>`
+    <button class="flip" aria-label="${t}. Show proof">
+      <div class="flip-in">
+        <div class="face front">${av(p,bg,top)}<h4>${t}</h4><p>${s}</p><span class="turn">See the proof ↻</span></div>
+        <div class="face back"><small>${k}</small><p>${proof}</p></div>
+      </div>
+    </button>`).join('');
+  plus.addEventListener('click',e=>{const f=e.target.closest('.flip'); if(f) f.classList.toggle('on')});
+
+  const IFS=["Can take an AI idea from whiteboard to client demo","Knows banking and healthcare rules, not just the tech","Has shipped automation at enterprise scale","Can lead engineers and still get hands-on","Explains AI clearly to clients and leadership"];
+  const ifs=document.getElementById('ifs');
+  ifs.innerHTML=IFS.map(t=>`<li><span class="tick"><svg viewBox="0 0 14 14"><path d="M2.5 7.5 L6 10.5 L11.5 3.5"/></svg></span>${t}</li>`).join('');
+  const lis=[...ifs.children];
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){lis.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),i*160));io.disconnect()}})},{threshold:.3});
+  io.observe(ifs);
+}
+</script>
+<!-- ===== /WHY HIRE ME ===== -->
+
+
 <section id="journey" style="padding-top:10px">
   <div class="wrap">
     <div class="sec-head">
       <h2>Career journey</h2>
-      <p>From automation engineer to leading AI agent and voice AI work, one step at a time.</p>
+      <p>Ten years, four companies, one direction: up.</p>
     </div>
     <div class="career">
-      <svg viewBox="0 0 1000 340" role="img" aria-label="Career graph from 2016 to today: Cognizant, First American India, JP Morgan Chase, R Systems India">
+      <svg viewBox="0 0 1000 340" role="img" aria-label="Career graph from 2016 to today: Associate at Cognizant, Senior Software Engineer at First American India, Senior Associate at JP Morgan Chase, Team Lead at R Systems India">
         <defs>
           <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#d9572b" stop-opacity=".22"/>
@@ -175,32 +374,29 @@
         <path d="M60,250 L520,250 L566,195 L658,195 L658,140 L842,140 L842,70 L950,55" fill="none" stroke="#d9572b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
         <!-- points -->
         <g>
-          <circle cx="60" cy="250" r="8" fill="#1f6f6b"/>
-          <circle cx="566" cy="195" r="8" fill="#1f6f6b"/>
-          <circle cx="658" cy="140" r="8" fill="#1f6f6b"/>
-          <circle cx="842" cy="70" r="9" fill="#d9572b"/>
+          <circle cx="60" cy="250" r="8" fill="#d9572b"/>
+          <circle cx="566" cy="195" r="8" fill="#d9572b"/>
+          <circle cx="658" cy="140" r="8" fill="#d9572b"/>
+          <circle cx="842" cy="70" r="8" fill="#d9572b"/>
         </g>
         <!-- labels -->
         <g font-family="Inter">
           <text x="80" y="218" font-size="16" font-weight="700" fill="#1c1b22">Cognizant</text>
-          <text x="80" y="238" font-size="13" fill="#5d5a66">Associate · automation for Citi, KeyBank, JP Morgan Chase</text>
+          <text x="80" y="238" font-size="13" fill="#5d5a66">Associate</text>
 
           <text x="420" y="170" font-size="16" font-weight="700" fill="#1c1b22" text-anchor="end">First American India</text>
           <text x="420" y="190" font-size="13" fill="#5d5a66" text-anchor="end">Senior Software Engineer</text>
           <line x1="426" y1="184" x2="556" y2="194" stroke="#c9c2b6" stroke-dasharray="3 4"/>
 
           <text x="420" y="118" font-size="16" font-weight="700" fill="#1c1b22" text-anchor="end">JP Morgan Chase</text>
-          <text x="420" y="138" font-size="13" fill="#5d5a66" text-anchor="end">Senior Associate · document AI and ML</text>
+          <text x="420" y="138" font-size="13" fill="#5d5a66" text-anchor="end">Senior Associate</text>
           <line x1="426" y1="132" x2="648" y2="140" stroke="#c9c2b6" stroke-dasharray="3 4"/>
 
           <text x="826" y="38" font-size="16" font-weight="700" fill="#1c1b22" text-anchor="end">R Systems India</text>
-          <text x="826" y="58" font-size="13" fill="#5d5a66" text-anchor="end">Team Lead · AI agents and voice AI</text>
+          <text x="826" y="58" font-size="13" fill="#5d5a66" text-anchor="end">Team Lead</text>
         </g>
       </svg>
-      <div class="legend">
-        <span><i style="background:#1f6f6b"></i>Intelligent automation at global banks</span>
-        <span><i style="background:#d9572b"></i>Leading AI agent and voice AI work</span>
-      </div>
+
     </div>
   </div>
 </section>
@@ -273,18 +469,6 @@
   </div>
 </section>
 
-<section id="explainers">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>AI, explained visually</h2>
-      <p>Short interactive explainers on AI concepts.</p>
-    </div>
-    <div class="explainers">
-      <div class="ex"><div><small>Explainer · 01</small><h4>Why MCP came after APIs</h4></div><span>Coming soon</span></div>
-      <div class="ex"><div><small>Explainer · 02</small><h4>Multi-agent vs folder structure</h4></div><span>Coming soon</span></div>
-    </div>
-  </div>
-</section>
 
 <section id="skills">
   <div class="wrap">
@@ -297,6 +481,36 @@
     </div>
   </div>
 </section>
+
+<style>
+  .outro{display:flex;gap:24px;align-items:center;background:var(--accent-soft);border-radius:24px;padding:28px 30px;margin-bottom:22px}
+  .outro svg{flex:none;width:110px;height:110px}
+  .outro p{font-family:Fraunces,serif;font-size:clamp(22px,3vw,30px);line-height:1.3}
+  .outro .bro{color:#fff;background:var(--teal);padding:0 10px 2px;border-radius:8px;white-space:nowrap;display:inline-block;transform:rotate(-1.5deg)}
+  .shrug{transform-origin:60px 80px;animation:shrug 3s ease-in-out infinite}
+  @keyframes shrug{0%,70%,100%{transform:translateY(0)}78%,90%{transform:translateY(-5px)}}
+  @media (max-width:600px){.outro{flex-direction:column;text-align:center;padding:24px 20px}.outro .bro{white-space:normal}}
+</style>
+<div class="wrap">
+  <div class="outro">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="60" fill="#fff"/>
+      <g class="shrug">
+        <path d="M18 120 C18 92 40 84 60 84 C80 84 102 92 102 120Z" fill="#1f6f6b"/>
+        <path d="M24 98 L10 80 M96 98 L110 80" stroke="#1f6f6b" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="9" cy="77" r="6" fill="#b9785a"/><circle cx="111" cy="77" r="6" fill="#b9785a"/>
+      </g>
+      <rect x="54" y="72" width="12" height="14" rx="4" fill="#b9785a"/>
+      <path d="M36 52 C35 30 48 22 60 22 C74 22 86 30 84 54 C84 70 80 82 74 84 L46 84 C40 82 36 70 36 52Z" fill="#2b1d1a"/>
+      <ellipse cx="60" cy="54" rx="19" ry="22" fill="#c88a68"/>
+      <path d="M40 52 C39 34 51 28 61 28 C73 28 82 36 80 52 C75 41 66 37 55 39 C48 41 43 46 40 52Z" fill="#2b1d1a"/>
+      <circle cx="60" cy="22" r="9" fill="#2b1d1a"/>
+      <path d="M50 55 Q53 52 56 55 M64 55 Q67 52 70 55" stroke="#1c1b22" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M54 65 Q61 69 67 63" stroke="#1c1b22" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <p>Duhh, I guess this portfolio shows I don't just think out of the box. I go all in on the idea and keep improving it <span class="bro">until it's done, bro.</span></p>
+  </div>
+</div>
 
 <div class="wrap">
   <div class="contact" id="contact">
