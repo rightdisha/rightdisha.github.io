@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<base target="_top">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unified AI Platform for Lending — Disha Singh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +46,7 @@
       <p class="sub">Bots in one tool, AI pilots in another, a call centre on the side. Nobody sees the whole loan journey.</p>
       <div class="fill">
         <div class="silos">
-          <div class="silo r d1"><b>RPA bots</b><span>one vendor</span></div>
+          <div class="silo r d1"><b>Automation bots</b><span>one vendor</span></div>
           <div class="silo r d2"><b>AI tools</b><span>separate pilots</span></div>
           <div class="silo r d3"><b>Call centre</b><span>manual calls</span></div>
           <div class="silo r d4"><b>Core systems</b><span>APIs, portals</span></div>
@@ -73,10 +74,10 @@
       <h2>Four lending journeys to start with.</h2>
       <div class="fill">
         <div class="grid2">
-          <div class="tile r d1"><b>Loan onboarding</b><span>Collect and check documents, then set up the loan.</span><div class="tags"><i>AI agent</i><i>RPA</i></div></div>
+          <div class="tile r d1"><b>Loan onboarding</b><span>Collect and check documents, then set up the loan.</span><div class="tags"><i>AI agent</i><i>Automation</i></div></div>
           <div class="tile r d2"><b>Lender matching</b><span>Match each borrower to the right lending program.</span><div class="tags"><i>AI agent</i><i>APIs</i></div></div>
           <div class="tile r d3"><b>AI collections</b><span>Reach borrowers who are behind and agree a plan.</span><div class="tags"><i>Voice</i><i>AI agent</i></div></div>
-          <div class="tile r d4"><b>Loan sale</b><span>Automate the paperwork when loans are sold.</span><div class="tags"><i>RPA</i><i>MCP</i></div></div>
+          <div class="tile r d4"><b>Loan sale</b><span>Automate the paperwork when loans are sold.</span><div class="tags"><i>Automation</i><i>MCP</i></div></div>
         </div>
       </div>
     </section>
@@ -90,7 +91,7 @@
           <div class="step r d1"><span class="n">1</span>Agent spots an overdue account<em>AI agent</em></div>
           <div class="step r d2"><span class="n">2</span>Voice agent calls the borrower<em>Voice</em></div>
           <div class="step r d3"><span class="n">3</span>Borrower agrees a payment plan<em>Voice</em></div>
-          <div class="step r d4"><span class="n">4</span>Bot updates the loan system<em>RPA</em></div>
+          <div class="step r d4"><span class="n">4</span>Bot updates the loan system<em>Automation</em></div>
           <div class="step r d5"><span class="n">5</span>Disputes go to a person<em class="o">Human review</em></div>
         </div>
       </div>
@@ -104,7 +105,7 @@
         <div class="rails">
           <div class="rail r d1"><div class="ic">1</div><div><b>Human in the loop</b><span>People approve the decisions that matter.</span></div></div>
           <div class="rail r d2"><div class="ic">2</div><div><b>Audit trail</b><span>Every agent, bot and call action is logged.</span></div></div>
-          <div class="rail r d3"><div class="ic">3</div><div><b>Vendor-agnostic</b><span>Swap an AI model or RPA tool without rebuilding.</span></div></div>
+          <div class="rail r d3"><div class="ic">3</div><div><b>Vendor-agnostic</b><span>Swap an AI model or automation tool without rebuilding.</span></div></div>
           <div class="rail r d4"><div class="ic">4</div><div><b>Runs on AWS</b><span>Deployed in the cloud the client already uses.</span></div></div>
         </div>
       </div>
@@ -121,9 +122,9 @@
           <div class="node hot r d2"><b>Control layer</b><span>Python · orchestration · audit logging</span></div>
           <div class="arrow r d2"></div>
           <div class="grid2">
-            <div class="node warm r d3"><b>LLM agents</b><span>GPT-4o</span></div>
+            <div class="node warm r d3"><b>AI agents</b><span>GPT-4o</span></div>
             <div class="node warm r d3"><b>Voice</b><span>ElevenLabs</span></div>
-            <div class="node warm r d4"><b>RPA</b><span>UiPath</span></div>
+            <div class="node warm r d4"><b>Intelligent automation</b><span>UiPath</span></div>
             <div class="node warm r d4"><b>Systems</b><span>APIs · MCP servers</span></div>
           </div>
           <div class="note r d5">Deployment model designed for AWS</div>
@@ -154,7 +155,7 @@
 <script>
   // place hub spokes in a circle
   (function(){
-    const names=['LLM agents','RPA bots','Voice AI','APIs','MCP servers'];
+    const names=['AI agents','Smart automation','Voice AI','APIs','MCP servers'];
     const hub=document.getElementById('hub'),svg=document.getElementById('hubsvg');
     names.forEach((n,i)=>{
       const a=-Math.PI/2+i*2*Math.PI/names.length, x=150+118*Math.cos(a), y=150+118*Math.sin(a);

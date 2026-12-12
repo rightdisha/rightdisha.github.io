@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Disha Singh — AI Automation Portfolio</title>
-<meta name="description" content="Disha Singh builds voice AI, agentic AI and RPA solutions for healthcare and banking.">
+<title>Disha Singh — AI Solutions Architect Portfolio</title>
+<meta name="description" content="Disha Singh builds AI agents, voice AI and intelligent automation for banking and healthcare.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -16,70 +16,74 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+  body.modal-open{overflow:hidden}
   a{color:inherit}
-  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
 
   /* nav */
-  nav{position:sticky;top:0;background:rgba(246,243,238,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
-  nav .logo{font-family:Fraunces,serif;font-weight:700;font-size:20px;text-decoration:none}
-  nav .logo span{color:var(--accent)}
-  nav ul{display:flex;gap:22px;list-style:none;font-size:14px;font-weight:500}
-  nav ul a{text-decoration:none;color:var(--muted)}
-  nav ul a:hover{color:var(--ink)}
+  nav{position:sticky;top:0;background:rgba(246,243,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
+  .logo{font-family:Fraunces,serif;font-weight:700;font-size:22px;text-decoration:none}
+  .logo span{color:var(--accent)}
+  .nav-right{display:flex;align-items:center;gap:22px}
+  .nav-links{display:flex;gap:20px;list-style:none;font-size:14px;font-weight:500}
+  .nav-links a{text-decoration:none;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;gap:8px}
+  .btn{display:inline-block;padding:9px 16px;border-radius:9px;font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.dark{background:var(--ink);color:#fff}
 
   /* hero */
-  .hero{padding:80px 0 56px}
+  .hero{padding:70px 0 40px}
   .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);padding:6px 12px;border-radius:99px;margin-bottom:22px}
-  h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(36px,6vw,60px);line-height:1.08;letter-spacing:-.02em;max-width:780px}
+  h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(36px,6vw,62px);line-height:1.06;letter-spacing:-.02em;max-width:860px}
   h1 em{font-style:normal;color:var(--accent)}
-  .hero p{margin-top:20px;font-size:18px;color:var(--muted);max-width:620px}
-  .stats{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap}
-  .stats div strong{display:block;font-family:Fraunces,serif;font-size:32px;line-height:1}
-  .stats div span{font-size:13px;color:var(--muted)}
-  .cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink)}
-  .btn.primary{background:var(--ink);color:#fff}
-  .btn:hover{transform:translateY(-1px)}
+  .hero p{margin-top:20px;font-size:18px;color:var(--muted);max-width:640px}
+  .stats{display:flex;gap:36px;margin-top:32px;flex-wrap:wrap}
+  .stats strong{display:block;font-family:Fraunces,serif;font-size:32px;line-height:1}
+  .stats span{font-size:13px;color:var(--muted)}
 
-  /* section */
-  section{padding:56px 0}
-  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+  /* sections */
+  section{padding:50px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px;flex-wrap:wrap}
   h2{font-family:Fraunces,serif;font-size:32px;letter-spacing:-.01em}
-  .sec-head p{color:var(--muted);max-width:420px;font-size:15px}
+  .sec-head p{color:var(--muted);max-width:440px;font-size:15px}
 
-  /* project cards */
-  .projects{display:grid;gap:22px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;grid-template-columns:1fr 1.35fr;gap:30px;transition:box-shadow .2s}
-  .card:hover{box-shadow:0 10px 30px rgba(28,27,34,.08)}
-  .tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;margin-bottom:12px}
-  .tag.live{background:var(--teal-soft);color:var(--teal)}
-  .tag.rd{background:var(--accent-soft);color:var(--accent)}
-  .card h3{font-family:Fraunces,serif;font-size:24px;line-height:1.2;margin-bottom:10px}
-  .hook{color:var(--muted);font-size:15px}
-  .num{font-family:Fraunces,serif;font-size:14px;color:var(--accent);font-weight:700;margin-bottom:8px;letter-spacing:.05em}
-  .story{display:grid;gap:14px}
-  .beat{display:grid;grid-template-columns:86px 1fr;gap:12px;font-size:15px}
-  .beat b{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding-top:3px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-  .chip{font-size:13px;background:var(--bg);border:1px solid var(--line);padding:5px 11px;border-radius:8px}
-  .stack{font-size:13px;color:var(--muted);margin-top:16px}
-  .stack strong{color:var(--ink);font-weight:600}
-  .watch{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
-  .watch::before{content:"▶";font-size:10px;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center}
+  /* career graph */
+  .career{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px 18px}
+  .career svg{width:100%;height:auto;display:block}
+  .career .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+  .career .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+
+  /* project tiles */
+  .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s, transform .2s}
+  .tile:hover{box-shadow:0 14px 34px rgba(28,27,34,.09);transform:translateY(-2px)}
+  .thumb{position:relative;height:190px;background:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+  .thumb .art{position:absolute;inset:0;opacity:.95}
+  .play{position:relative;z-index:2;width:66px;height:66px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 8px 24px rgba(217,87,43,.45);transition:transform .2s;border:none;cursor:pointer}
+  .play::before{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+  .thumb:hover .play{transform:scale(1.08)}
+  .thumb .dur{position:absolute;right:14px;bottom:12px;z-index:2;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:99px}
+  .tile-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tag{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--teal-soft);color:var(--teal)}
+  .tile h3{font-family:Fraunces,serif;font-size:23px;line-height:1.2}
+  .tile p{color:var(--muted);font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:6px}
+  .chip{font-size:12.5px;background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:8px}
+  .tile.static .thumb{cursor:default}
 
   /* explainers */
   .explainers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-  .ex{background:var(--ink);color:#fff;border-radius:18px;padding:26px;text-decoration:none;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}
-  .ex:hover{transform:translateY(-3px)}
-  .ex.soon{opacity:.75;cursor:default}
-  .ex.soon:hover{transform:none}
+  .ex{background:var(--ink);color:#fff;border-radius:18px;padding:26px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between;opacity:.8}
   .ex small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f2a184;font-weight:600}
   .ex h4{font-family:Fraunces,serif;font-size:22px;line-height:1.25;margin-top:10px}
   .ex span{font-size:14px;color:#c9c6d1;margin-top:14px}
 
   /* skills */
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
   .sk{border-top:2px solid var(--ink);padding-top:14px}
   .sk h5{font-size:14px;font-weight:600;margin-bottom:8px}
   .sk p{font-size:14px;color:var(--muted)}
@@ -88,15 +92,26 @@
   .contact{background:var(--ink);color:#fff;border-radius:24px;padding:48px 36px;text-align:center;margin-bottom:56px}
   .contact h2{color:#fff}
   .contact p{color:#c9c6d1;margin:12px auto 26px;max-width:480px}
-  .contact .btn{border-color:#fff;color:#fff}
+  .contact .btn{border-color:#fff;color:#fff;padding:12px 20px;font-size:15px}
   .contact .btn.primary{background:var(--accent);border-color:var(--accent)}
   footer{text-align:center;font-size:13px;color:var(--muted);padding-bottom:32px}
 
-  @media (max-width:760px){
-    nav ul{display:none}
-    .hero{padding:52px 0 36px}
-    .card{grid-template-columns:1fr;gap:18px;padding:22px}
-    .beat{grid-template-columns:1fr;gap:2px}
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(28,27,34,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .modal.open{display:flex;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal-box{position:relative;width:min(600px,100%);height:min(840px,calc(100vh - 40px));background:var(--bg);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:pop .3s ease}
+  @keyframes pop{from{transform:translateY(16px) scale(.98)}to{transform:none}}
+  .modal iframe{width:100%;height:100%;border:0;display:block}
+  .close{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:18px;cursor:pointer;line-height:1}
+
+  @media (max-width:820px){
+    .nav-links{display:none}
+    .tiles{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .nav-cta .btn{padding:8px 11px;font-size:13px}
+    .hero{padding:46px 0 26px}
     .contact{padding:36px 22px}
   }
 </style>
@@ -106,146 +121,151 @@
 <nav>
   <div class="wrap">
     <a class="logo" href="#">Disha<span>.</span></a>
-    <ul>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#explainers">Explainers</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn primary" href="mailto:dishasng@gmail.com">Email me</a>
+        <a class="btn dark" href="https://www.linkedin.com/in/dishasng/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">GenAI &amp; Agentic Automation Lead · Noida, India</span>
+    <span class="eyebrow">GenAI &amp; Agentic AI Lead · Noida, India</span>
     <h1>I turn slow business processes into <em>AI agents, voice bots and automations</em> that actually ship.</h1>
-    <p>10 years in automation, from enterprise RPA at global banks to agentic and voice AI for healthcare and lending. I lead a small team that takes ideas from whiteboard to client demo.</p>
+    <p>10 years in intelligent automation and applied AI, from global banks to agentic and voice AI for healthcare and lending. I lead a small team that takes ideas from whiteboard to client demo.</p>
     <div class="stats">
-      <div><strong>10 yrs</strong><span>in automation</span></div>
+      <div><strong>10 yrs</strong><span>automation and AI</span></div>
       <div><strong>50+</strong><span>production bots delivered</span></div>
-      <div><strong>Healthcare + Banking</strong><span>domains</span></div>
-    </div>
-    <div class="cta">
-      <a class="btn primary" href="#projects">See my work</a>
-      <a class="btn" href="#contact">Get in touch</a>
+      <div><strong>BFSI + Healthcare</strong><span>domains</span></div>
     </div>
   </div>
 </header>
 
+<section id="journey" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Career journey</h2>
+      <p>From automation engineer to leading AI agent and voice AI work, one step at a time.</p>
+    </div>
+    <div class="career">
+      <svg viewBox="0 0 1000 340" role="img" aria-label="Career graph from 2016 to today: Cognizant, First American India, JP Morgan Chase, R Systems India">
+        <defs>
+          <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d9572b" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#d9572b" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- grid + years -->
+        <g stroke="#e3ddd3" stroke-width="1">
+          <line x1="40" y1="290" x2="970" y2="290"/>
+        </g>
+        <g font-family="Inter" font-size="13" fill="#5d5a66" text-anchor="middle">
+          <text x="60" y="314">2016</text><text x="244" y="314">2018</text><text x="428" y="314">2020</text>
+          <text x="566" y="314">2021</text><text x="658" y="314">2022</text><text x="842" y="314">2024</text><text x="950" y="314">Today</text>
+        </g>
+        <!-- area + line: stepped growth -->
+        <path d="M60,250 L520,250 L566,195 L658,195 L658,140 L842,140 L842,70 L950,55 L950,290 L60,290 Z" fill="url(#area)"/>
+        <path d="M60,250 L520,250 L566,195 L658,195 L658,140 L842,140 L842,70 L950,55" fill="none" stroke="#d9572b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- points -->
+        <g>
+          <circle cx="60" cy="250" r="8" fill="#1f6f6b"/>
+          <circle cx="566" cy="195" r="8" fill="#1f6f6b"/>
+          <circle cx="658" cy="140" r="8" fill="#1f6f6b"/>
+          <circle cx="842" cy="70" r="9" fill="#d9572b"/>
+        </g>
+        <!-- labels -->
+        <g font-family="Inter">
+          <text x="80" y="218" font-size="16" font-weight="700" fill="#1c1b22">Cognizant</text>
+          <text x="80" y="238" font-size="13" fill="#5d5a66">Associate · automation for Citi, KeyBank, JP Morgan Chase</text>
+
+          <text x="420" y="170" font-size="16" font-weight="700" fill="#1c1b22" text-anchor="end">First American India</text>
+          <text x="420" y="190" font-size="13" fill="#5d5a66" text-anchor="end">Senior Software Engineer</text>
+          <line x1="426" y1="184" x2="556" y2="194" stroke="#c9c2b6" stroke-dasharray="3 4"/>
+
+          <text x="420" y="118" font-size="16" font-weight="700" fill="#1c1b22" text-anchor="end">JP Morgan Chase</text>
+          <text x="420" y="138" font-size="13" fill="#5d5a66" text-anchor="end">Senior Associate · document AI and ML</text>
+          <line x1="426" y1="132" x2="648" y2="140" stroke="#c9c2b6" stroke-dasharray="3 4"/>
+
+          <text x="826" y="38" font-size="16" font-weight="700" fill="#1c1b22" text-anchor="end">R Systems India</text>
+          <text x="826" y="58" font-size="13" fill="#5d5a66" text-anchor="end">Team Lead · AI agents and voice AI</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#1f6f6b"></i>Intelligent automation at global banks</span>
+        <span><i style="background:#d9572b"></i>Leading AI agent and voice AI work</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="projects">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Project stories</h2>
-      <p>Each one in short: the problem, what I built, and where it landed. Client names are left out on purpose.</p>
+      <h2>Projects</h2>
+      <p>Press play on any project for a one-minute story: the problem, what I built and where it landed. Client names left out on purpose.</p>
     </div>
 
-    <div class="projects">
+    <div class="tiles">
 
-      <!-- 1 Voice agent -->
-      <article class="card">
-        <div>
-          <div class="num">01</div>
-          <span class="tag live">In development for 2 clients</span>
+      <article class="tile">
+        <div class="thumb" data-play="voice-agent.html" data-title="AI Voice Agent for Healthcare Claims">
+          <svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="#1c1b22"/><g fill="none" stroke="#d9572b" stroke-width="2" opacity=".55"><circle cx="200" cy="95" r="48"/><circle cx="200" cy="95" r="72" opacity=".6"/><circle cx="200" cy="95" r="98" opacity=".35"/></g><g fill="#f2a184" opacity=".5"><rect x="40" y="80" width="5" height="30" rx="2"/><rect x="52" y="70" width="5" height="50" rx="2"/><rect x="64" y="85" width="5" height="20" rx="2"/><rect x="331" y="78" width="5" height="34" rx="2"/><rect x="343" y="66" width="5" height="58" rx="2"/><rect x="355" y="84" width="5" height="22" rx="2"/></g></svg>
+          <button class="play" aria-label="Play the voice agent playbook"></button>
+          <span class="dur">~1 min</span>
+        </div>
+        <div class="tile-body">
+          <span class="tag">In development for 2 clients</span>
           <h3>AI Voice Agent for Healthcare Claims</h3>
-          <p class="hook">A voice agent that makes the insurance follow-up calls billing teams spend hours on.</p>
-          <a class="watch" href="voice-agent.html">Play the 1-minute playbook</a>
-        </div>
-        <div class="story">
-          <div class="beat"><b>Problem</b><span>Billing staff spend hours on hold with insurers just to ask "where is this claim?"</span></div>
-          <div class="beat"><b>Built</b><span>A voice agent that makes the call, asks the right questions and logs the claim status back into the system.</span></div>
-          <div class="beat"><b>Result</b><span>Demoed with live browser calls to several US healthcare providers. Two signed on, and it is now in development for them.</span></div>
-          <div class="chips">
-            <span class="chip">Real-time speech-to-speech</span>
-            <span class="chip">Guardrails on what it can say</span>
-            <span class="chip">HIPAA-ready design</span>
-            <span class="chip">Runs in client's own Azure</span>
-          </div>
-          <p class="stack"><strong>Stack:</strong> Python · Azure Voice Live · real-time GPT voice models · ElevenLabs</p>
+          <p>A voice agent that makes the insurance follow-up calls billing teams spend hours on, and logs the claim status back into the system.</p>
+          <div class="chips"><span class="chip">Azure Voice Live</span><span class="chip">Real-time GPT voice</span><span class="chip">Guardrails</span><span class="chip">HIPAA-ready</span></div>
         </div>
       </article>
 
-      <!-- 2 Lending platform -->
-      <article class="card">
-        <div>
-          <div class="num">02</div>
-          <span class="tag live">Won a lending client</span>
+      <article class="tile">
+        <div class="thumb" data-play="lending-platform.html" data-title="Unified AI Platform for Lending">
+          <svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="#1c1b22"/><g stroke="#d9572b" stroke-width="2" stroke-dasharray="4 5" opacity=".6"><line x1="200" y1="95" x2="90" y2="45"/><line x1="200" y1="95" x2="310" y2="45"/><line x1="200" y1="95" x2="80" y2="150"/><line x1="200" y1="95" x2="320" y2="150"/></g><g fill="#f2a184" opacity=".55"><rect x="62" y="32" width="56" height="26" rx="7"/><rect x="282" y="32" width="56" height="26" rx="7"/><rect x="52" y="137" width="56" height="26" rx="7"/><rect x="292" y="137" width="56" height="26" rx="7"/></g><circle cx="200" cy="95" r="44" fill="none" stroke="#f2a184" stroke-width="2" opacity=".5"/></svg>
+          <button class="play" aria-label="Play the lending platform playbook"></button>
+          <span class="dur">~1 min</span>
+        </div>
+        <div class="tile-body">
+          <span class="tag">Won a US lending client</span>
           <h3>Unified AI Platform for Lending</h3>
-          <p class="hook">One place for a bank to run its RPA bots, AI agents and voice agents.</p>
-          <a class="watch" href="lending-platform.html">Play the 1-minute playbook</a>
-        </div>
-        <div class="story">
-          <div class="beat"><b>Problem</b><span>Banks run bots, AI tools and call centres in separate silos, with no single view.</span></div>
-          <div class="beat"><b>Built</b><span>A platform covering four lending journeys first: loan onboarding, lender matching, collections and loan sale.</span></div>
-          <div class="beat"><b>Result</b><span>I led the technical pitch. We won a lending client, and the prototype is now being shown to others.</span></div>
-          <div class="chips">
-            <span class="chip">RPA + agents + voice together</span>
-            <span class="chip">Voice agent for borrower calls</span>
-            <span class="chip">Human-in-the-loop + audit trail</span>
-          </div>
-          <p class="stack"><strong>Stack:</strong> Python · LLM agents · MCP · UiPath · ElevenLabs · AWS</p>
+          <p>One control layer for a bank to run its AI agents, voice agents and automations across loan onboarding, matching, collections and loan sale.</p>
+          <div class="chips"><span class="chip">AI agents</span><span class="chip">Voice AI</span><span class="chip">Human-in-the-loop</span><span class="chip">AWS</span></div>
         </div>
       </article>
 
-      <!-- 3 Healthcare agentic -->
-      <article class="card">
-        <div>
-          <div class="num">03</div>
-          <span class="tag rd">R&amp;D prototype</span>
-          <h3>Patient-to-Payment Agentic Platform</h3>
-          <p class="hook">AI agents across the healthcare revenue cycle, built to keep patient data away from the AI.</p>
-          <a class="watch" href="healthcare-platform.html">Play the 1-minute playbook</a>
+      <article class="tile">
+        <div class="thumb" data-play="it-helpdesk.html" data-title="Multi-Agent IT Helpdesk">
+          <svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="#1c1b22"/><rect x="160" y="30" width="80" height="34" rx="9" fill="none" stroke="#f2a184" stroke-width="2" opacity=".6"/><g stroke="#d9572b" stroke-width="2" opacity=".55"><line x1="200" y1="64" x2="100" y2="128"/><line x1="200" y1="64" x2="200" y2="128"/><line x1="200" y1="64" x2="300" y2="128"/></g><g fill="#f2a184" opacity=".5"><rect x="66" y="128" width="68" height="30" rx="8"/><rect x="166" y="128" width="68" height="30" rx="8"/><rect x="266" y="128" width="68" height="30" rx="8"/></g></svg>
+          <button class="play" aria-label="Play the IT helpdesk playbook"></button>
+          <span class="dur">~1 min</span>
         </div>
-        <div class="story">
-          <div class="beat"><b>Problem</b><span>Denied claims pile up because someone has to read each document and fix it across several portals.</span></div>
-          <div class="beat"><b>Built</b><span>A denial-management agent that reads the documents, decides the fix and acts on the payer portals.</span></div>
-          <div class="beat"><b>Why it matters</b><span>Patient health data (PHI) is never sent to the AI model, which makes it safe to adopt.</span></div>
-          <div class="chips">
-            <span class="chip">Registration → payment posting</span>
-            <span class="chip">PHI-safe by design</span>
-            <span class="chip">Agents act on portals</span>
-          </div>
-          <p class="stack"><strong>Stack:</strong> Python · Agentic AI · Browser automation · Azure</p>
-        </div>
-      </article>
-
-      <!-- 4 IT helpdesk -->
-      <article class="card">
-        <div>
-          <div class="num">04</div>
-          <span class="tag live">Internal tool</span>
+        <div class="tile-body">
+          <span class="tag">Internal tool</span>
           <h3>Multi-Agent IT Helpdesk</h3>
-          <p class="hook">A front-desk agent that routes each IT request to the right specialist agent.</p>
-          <a class="watch" href="it-helpdesk.html">Play the 1-minute playbook</a>
-        </div>
-        <div class="story">
-          <div class="beat"><b>Problem</b><span>Setting up IT for a new joiner meant tickets and follow-ups across several teams.</span></div>
-          <div class="beat"><b>Built</b><span>A provisioning agent that sets up the new hire's IT and records it, with a parent agent routing other requests.</span></div>
-          <div class="beat"><b>Learned</b><span>When a multi-agent setup is worth it, and when a simpler design does the job better.</span></div>
-          <div class="chips">
-            <span class="chip">Parent → specialist routing</span>
-            <span class="chip">Onboarding automation</span>
-          </div>
-          <p class="stack"><strong>Stack:</strong> Microsoft Foundry · Copilot Studio · SharePoint</p>
+          <p>A front-desk agent that routes each IT request to the right specialist agent, including a provisioning agent that sets up new joiners.</p>
+          <div class="chips"><span class="chip">Microsoft Foundry</span><span class="chip">Copilot Studio</span><span class="chip">Multi-agent</span></div>
         </div>
       </article>
 
-      <!-- 5 Banking RPA -->
-      <article class="card">
-        <div>
-          <div class="num">05</div>
-          <span class="tag live">In production</span>
-          <h3>Enterprise RPA at a Global Bank</h3>
-          <p class="hook">Bots that kept lending and legal work moving at scale.</p>
+      <article class="tile static">
+        <div class="thumb">
+          <svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="#1c1b22"/><g fill="#f2a184" opacity=".45"><rect x="70" y="120" width="34" height="40" rx="4"/><rect x="118" y="100" width="34" height="60" rx="4"/><rect x="166" y="80" width="34" height="80" rx="4"/><rect x="214" y="62" width="34" height="98" rx="4"/><rect x="262" y="44" width="34" height="116" rx="4"/></g><path d="M70,112 L310,36" stroke="#d9572b" stroke-width="3" opacity=".7"/></svg>
+          <span class="dur" style="right:auto;left:14px">Story below</span>
         </div>
-        <div class="story">
-          <div class="beat"><b>Lending</b><span>Built bots for government-backed small-business loans during the 2020 lockdown, when application volumes surged.</span></div>
-          <div class="beat"><b>Legal</b><span>Automated clause negotiation in Word contracts between the bank and its clients.</span></div>
-          <div class="beat"><b>Team</b><span>Ran UiPath training sessions for other teams.</span></div>
-          <div class="chips">
-            <span class="chip">50+ production bots</span>
-            <span class="chip">Document automation</span>
-          </div>
-          <p class="stack"><strong>Stack:</strong> UiPath · Python · Multiple RPA tools</p>
+        <div class="tile-body">
+          <span class="tag">In production</span>
+          <h3>Intelligent Automation at Global Banks</h3>
+          <p>50+ production bots for JP Morgan Chase, Citi and KeyBank, including small-business relief lending during the 2020 lockdown and document AI for loan and contract workflows.</p>
+          <div class="chips"><span class="chip">UiPath</span><span class="chip">Python</span><span class="chip">Document AI</span><span class="chip">ML</span></div>
         </div>
       </article>
 
@@ -257,17 +277,11 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>AI, explained visually</h2>
-      <p>Short interactive explainers I made on AI concepts.</p>
+      <p>Short interactive explainers on AI concepts.</p>
     </div>
     <div class="explainers">
-      <div class="ex soon">
-        <div><small>Explainer · 01</small><h4>Why MCP came after APIs</h4></div>
-        <span>Coming soon</span>
-      </div>
-      <div class="ex soon">
-        <div><small>Explainer · 02</small><h4>Multi-agent vs folder structure</h4></div>
-        <span>Coming soon</span>
-      </div>
+      <div class="ex"><div><small>Explainer · 01</small><h4>Why MCP came after APIs</h4></div><span>Coming soon</span></div>
+      <div class="ex"><div><small>Explainer · 02</small><h4>Multi-agent vs folder structure</h4></div><span>Coming soon</span></div>
     </div>
   </div>
 </section>
@@ -276,10 +290,10 @@
   <div class="wrap">
     <div class="sec-head"><h2>What I work with</h2></div>
     <div class="skills">
-      <div class="sk"><h5>Agentic &amp; GenAI</h5><p>Multi-agent design, LLMs, Azure OpenAI, Microsoft Foundry, Copilot Studio, Hugging Face</p></div>
-      <div class="sk"><h5>Voice AI</h5><p>Azure Communication Services, ElevenLabs, conversational guardrails</p></div>
-      <div class="sk"><h5>Automation</h5><p>UiPath and other RPA tools, Python automation, browser automation</p></div>
-      <div class="sk"><h5>Build &amp; Cloud</h5><p>Python (backend and front end), Streamlit, Azure, AWS fundamentals</p></div>
+      <div class="sk"><h5>Agentic &amp; GenAI</h5><p>AI agents, multi-agent systems, RAG, guardrails, Azure OpenAI, Microsoft Foundry, Copilot Studio</p></div>
+      <div class="sk"><h5>Voice AI</h5><p>Azure Voice Live, real-time speech-to-speech, ElevenLabs, interruption handling</p></div>
+      <div class="sk"><h5>Intelligent Automation</h5><p>UiPath, Automation Anywhere, Power Automate, document AI, browser automation</p></div>
+      <div class="sk"><h5>Build &amp; Cloud</h5><p>Python, FastAPI, Django, C#, VB.NET, SQL, React, Azure, AWS</p></div>
     </div>
   </div>
 </section>
@@ -287,15 +301,40 @@
 <div class="wrap">
   <div class="contact" id="contact">
     <h2>Let's build something</h2>
-    <p>Open to Forward Deployed Engineer and GenAI lead roles.</p>
-    <div class="cta" style="justify-content:center">
+    <p>Open to AI solutions architect, forward deployed engineer and GenAI lead roles.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <a class="btn primary" href="mailto:dishasng@gmail.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/dishasng/">LinkedIn</a>
+      <a class="btn" href="https://www.linkedin.com/in/dishasng/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </div>
 
 <footer>© 2026 Disha Singh</footer>
 
+<!-- playbook pop-up -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Project playbook">
+    <button class="close" id="close" aria-label="Close">✕</button>
+    <iframe id="frame" title="Project playbook" src="about:blank"></iframe>
+  </div>
+</div>
+
+<script>
+  const modal=document.getElementById('modal'), frame=document.getElementById('frame');
+  function openPlay(src,title){
+    frame.src=src; frame.title=title||'Project playbook';
+    modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('modal-open');
+  }
+  function closePlay(){
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('modal-open');
+    frame.src='about:blank';
+  }
+  document.querySelectorAll('[data-play]').forEach(t=>t.addEventListener('click',()=>openPlay(t.dataset.play,t.dataset.title)));
+  document.getElementById('close').addEventListener('click',closePlay);
+  modal.addEventListener('click',e=>{ if(e.target===modal) closePlay(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closePlay(); });
+</script>
 </body>
 </html>
