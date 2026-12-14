@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Fluency quick notes</title>
+<meta name="claude:search" content="A one-page study notebook summarising Anthropic's AI Fluency: Framework and Foundations course. It covers the three modes of working with AI, the 4D framework of Delegation, Description, Discernment and Diligence with their sub-skills, prompting techniques and the two loops, ending with flip-card self-check questions. Black and white layout with a mint accent and a loop diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#e3e3e3,#262626);--mint:#b8f5d0;--mintink:light-dark(#0b0b0b,#b8f5d0);--card:light-dark(#f6f6f6,#151515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.lede{color:var(--mute);font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:78vh}
+.hero .txt{padding:48px 32px 40px max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(36px,5.2vw,56px)}
+.hero .fig{background:var(--mint);color:#0b0b0b;display:flex;align-items:center;justify-content:center;padding:28px}
+.hero svg{width:100%;max-width:560px;height:auto}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mute);font-size:14px;margin-top:8px}
+.tldr{margin-top:20px;padding:16px 18px;background:var(--card);border-radius:10px;font-size:15.5px}
+.tldr b{font-family:"Space Grotesk";}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.hero .txt{padding:36px 20px}}
+</style>
+<header class="hero">
+  <div class="txt">
+    <h1>AI Fluency, in one sitting</h1>
+    <p class="lede">Quick-read notes on Anthropic's <i>AI Fluency: Framework &amp; Foundations</i> course. The idea: use AI effectively, efficiently, ethically and safely, with skills that outlast any single model or tool.</p>
+    <div class="meta"><span>Course: ~3–4 hrs, 12 lessons</span><span>These notes: ~15 min</span><span>By Rick Dakan, Joseph Feller &amp; Anthropic</span></div>
+    <div class="tldr"><b>TL;DR</b> — Decide <b>what</b> AI should do (Delegation), tell it <b>clearly</b> (Description), judge <b>what comes back</b> (Discernment), and <b>own the result</b> (Diligence). Two loops tie them together.</div>
+  </div>
+  <div class="fig" aria-label="Diagram of the 4D framework as two loops">
+    <svg viewBox="0 0 520 440" font-family="Space Grotesk, sans-serif">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b0b0b"/></marker></defs>
+      <text x="260" y="34" text-anchor="middle" font-size="15" font-weight="700">Strategic loop · before &amp; after</text>
+      <rect x="30" y="54" width="190" height="96" rx="14" fill="#0b0b0b"/>
+      <text x="125" y="96" text-anchor="middle" fill="#b8f5d0" font-size="24" font-weight="700">Delegation</text>
+      <text x="125" y="122" text-anchor="middle" fill="#fff" font-size="13" font-family="Inter">what &amp; whether to use AI</text>
+      <rect x="300" y="54" width="190" height="96" rx="14" fill="#0b0b0b"/>
+      <text x="395" y="96" text-anchor="middle" fill="#b8f5d0" font-size="24" font-weight="700">Diligence</text>
+      <text x="395" y="122" text-anchor="middle" fill="#fff" font-size="13" font-family="Inter">own it, be transparent</text>
+      <path d="M222 82 H298" stroke="#0b0b0b" stroke-width="2.5" marker-end="url(#ah)"/>
+      <path d="M298 124 H222" stroke="#0b0b0b" stroke-width="2.5" marker-end="url(#ah)"/>
+      <path d="M125 152 V272" stroke="#0b0b0b" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M395 152 V272" stroke="#0b0b0b" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="260" y="226" text-anchor="middle" font-size="15" font-weight="700">Craft loop · in the moment</text>
+      <rect x="30" y="274" width="190" height="96" rx="14" fill="#fff" stroke="#0b0b0b" stroke-width="2.5"/>
+      <text x="125" y="316" text-anchor="middle" font-size="24" font-weight="700">Description</text>
+      <text x="125" y="342" text-anchor="middle" font-size="13" font-family="Inter">what goes in</text>
+      <rect x="300" y="274" width="190" height="96" rx="14" fill="#fff" stroke="#0b0b0b" stroke-width="2.5"/>
+      <text x="395" y="316" text-anchor="middle" font-size="24" font-weight="700">Discernment</text>
+      <text x="395" y="342" text-anchor="middle" font-size="13" font-family="Inter">judge what comes out</text>
+      <path d="M222 302 H298" stroke="#0b0b0b" stroke-width="2.5" marker-end="url(#ah)"/>
+      <path d="M298 344 H222" stroke="#0b0b0b" stroke-width="2.5" marker-end="url(#ah)"/>
+      <text x="260" y="404" text-anchor="middle" font-size="13" font-family="Inter">Describe → evaluate → refine → repeat</text>
+    </svg>
+  </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;white-space:nowrap;padding-block:10px}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--mint);color:#0b0b0b;outline:none}
+@media(max-width:900px){nav.toc{position:static}}
+</style>
+<nav class="toc"><div class="wrap scroll">
+  <a href="#modes">3 modes</a><a href="#fourd">The 4Ds</a><a href="#genai">How LLMs work</a><a href="#delegation">Delegation</a><a href="#description">Description</a><a href="#prompting">Prompting</a><a href="#discernment">Discernment</a><a href="#loop">The loop</a><a href="#diligence">Diligence</a><a href="#check">Self-check</a><a href="#cheat">Cheat sheet</a>
+</div></nav>
+
+<style>
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.mode{border:1.5px solid var(--ink);border-radius:12px;padding:20px}
+.mode .who{display:flex;gap:6px;margin:6px 0 12px;font-size:13px;color:var(--mute)}
+.mode .ex{font-size:14.5px;color:var(--mute);margin:0}
+.dial{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0 4px;background:var(--line)}
+.dial i{display:block;background:var(--mintink)}
+@media(max-width:760px){.modes{grid-template-columns:1fr}}
+</style>
+<section id="modes"><div class="wrap">
+  <h2>Three ways people work with AI</h2>
+  <p class="lede">The 4Ds apply across all three. The bar shows roughly how much the AI acts on its own.</p>
+  <div class="modes">
+    <div class="mode"><h3>Automation</h3><div class="dial"><i style="width:40%"></i></div><div class="who">AI executes a task you specify</div><p>You define the job, AI does it. Classic "do X for me".</p><p class="ex">e.g. summarise this report, convert this data to JSON, draft a standard email.</p></div>
+    <div class="mode"><h3>Augmentation</h3><div class="dial"><i style="width:60%"></i></div><div class="who">Human and AI think together</div><p>A back-and-forth partnership where both contribute ideas and judgment.</p><p class="ex">e.g. brainstorming a product pitch, debugging together, shaping an architecture.</p></div>
+    <div class="mode"><h3>Agency</h3><div class="dial"><i style="width:85%"></i></div><div class="who">You configure AI to act later, independently</div><p>You set up the AI's knowledge and behaviour patterns, then it works for you or others on future tasks.</p><p class="ex">e.g. a support agent, a helpdesk router, a scheduled research agent.</p></div>
+  </div>
+</div></section>
+
+<style>
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;margin-top:24px}
+.d{padding:20px;border-right:1.5px solid var(--ink)}.d:last-child{border-right:0}
+.d .q{font-family:"Space Grotesk";font-size:15px;background:var(--mint);color:#0b0b0b;display:inline-block;padding:2px 8px;border-radius:4px;margin-bottom:10px}
+.d ul{margin:0;padding-left:18px;font-size:14.5px}.d li{margin-bottom:6px}
+@media(max-width:900px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.d:nth-child(2){border-right:0}.d:nth-child(-n+2){border-bottom:1.5px solid var(--ink)}}
+@media(max-width:560px){.dgrid{grid-template-columns:1fr}.d{border-right:0;border-bottom:1.5px solid var(--ink)}.d:last-child{border-bottom:0}}
+</style>
+<section id="fourd"><div class="wrap">
+  <h2>The 4Ds: four connected competencies</h2>
+  <p>Each "D" is a bundle of skills, knowledge, insights and values. Each splits into three sub-skills — learn these names, they're what the quiz asks about.</p>
+  <div class="dgrid">
+    <div class="d"><h3>Delegation</h3><div class="q">Should AI do this, and how?</div><ul><li><b>Problem awareness</b> — know your goal and what "done" looks like</li><li><b>Platform awareness</b> — know what each AI tool can and can't do</li><li><b>Task delegation</b> — split work between you, AI, or both</li></ul></div>
+    <div class="d"><h3>Description</h3><div class="q">How do I tell it?</div><ul><li><b>Product</b> — what output: format, audience, style</li><li><b>Process</b> — how to approach it: steps, method</li><li><b>Performance</b> — how to behave with you: role, tone, push back or not</li></ul></div>
+    <div class="d"><h3>Discernment</h3><div class="q">Is this any good?</div><ul><li><b>Product</b> — is the output accurate, relevant, coherent, fit for purpose?</li><li><b>Process</b> — was the reasoning sound? any skipped steps or leaps?</li><li><b>Performance</b> — did it behave the way you asked?</li></ul></div>
+    <div class="d"><h3>Diligence</h3><div class="q">Am I responsible here?</div><ul><li><b>Creation</b> — choose tools &amp; data thoughtfully (privacy, security, ethics)</li><li><b>Transparency</b> — be honest about AI's role with people who need to know</li><li><b>Deployment</b> — verify and vouch for what you share or ship</li></ul></div>
+  </div>
+  <p style="margin-top:16px;color:var(--mute)">Notice the mirror: Description's Product / Process / Performance maps one-to-one onto Discernment's. What you ask for is what you check.</p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.lim{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.lim li{padding:12px 14px;background:var(--card);border-radius:8px;font-size:15px}
+.lim b{font-family:"Space Grotesk"}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 18px;font-size:14px}
+.flow span{border:1.5px solid var(--ink);border-radius:8px;padding:8px 10px}
+.flow em{font-style:normal;color:var(--mute)}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+<section id="genai"><div class="wrap">
+  <h2>Gen AI fundamentals: what's under the hood</h2>
+  <div class="two">
+    <div>
+      <p>Large language models learn statistical patterns from huge amounts of text and generate output by predicting what comes next, token by token.</p>
+      <div class="flow"><span>Pre-training on massive text</span><em>→</em><span>Fine-tuning (human feedback, principles)</span><em>→</em><span>Assistant you chat with</span></div>
+      <p>Three things made them leap forward: the transformer architecture, much more training data, and far more compute (scaling). Many abilities — reasoning, coding, translating — <i>emerged</i> from scale rather than being programmed in.</p>
+      <p>Tools such as web search, file access, code execution and connectors extend what the base model can do.</p>
+    </div>
+    <div>
+      <h3>Limitations to keep in mind</h3>
+      <ul class="lim">
+        <li><b>Knowledge cutoff</b> — doesn't know recent events unless given tools or context</li>
+        <li><b>Hallucinations</b> — can state wrong things confidently; plausible ≠ true</li>
+        <li><b>Context window</b> — can only "see" a limited amount at once; long chats lose detail</li>
+        <li><b>Non-deterministic</b> — same prompt can give different answers</li>
+        <li><b>Reasoning gaps</b> — can slip on complex logic, maths, or multi-step problems</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.tri div{padding:16px;border-radius:10px;background:var(--card)}
+.tri b{display:block;font-family:"Space Grotesk";font-size:17px;margin-bottom:4px}
+.tri p{font-size:14.5px;margin:0}
+@media(max-width:760px){.tri{grid-template-columns:1fr}}
+.plan{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.plan th,.plan td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.plan th{font-family:"Space Grotesk";font-weight:500;color:var(--mute)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12.5px;border:1px solid var(--ink)}
+.tag.ai{background:var(--mint);color:#0b0b0b;border-color:var(--mint)}
+</style>
+<section id="delegation"><div class="wrap">
+  <h2>Delegation: your judgment stays the foundation</h2>
+  <p>Before touching a prompt, decide whether AI belongs in the task at all, which tool fits, and which parts stay with you.</p>
+  <div class="tri">
+    <div><b>Problem awareness</b><p>What am I actually trying to achieve? What would success look like? What parts need my expertise?</p></div>
+    <div><b>Platform awareness</b><p>Which model or tool suits this? What are its strengths, limits, privacy terms, and features (search, files, agents)?</p></div>
+    <div><b>Task delegation</b><p>Break the work into pieces and assign each: human only, AI-led, or collaborative.</p></div>
+  </div>
+  <h3>The project-planning exercise</h3>
+  <p>The course has you break a real project into tasks and tag each one. Sample, for a client pitch:</p>
+  <table class="plan stack">
+    <thead><tr><th>Task</th><th>Who</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Define pitch goal &amp; client needs</td><td><span class="tag">Human</span></td><td>Needs your relationship context</td></tr>
+      <tr><td>Research competitors</td><td><span class="tag ai">AI-led</span></td><td>Fast summarising; you verify</td></tr>
+      <tr><td>Draft solution architecture</td><td><span class="tag ai">Together</span></td><td>Augmentation: ideas + your constraints</td></tr>
+      <tr><td>Final numbers &amp; commitments</td><td><span class="tag">Human</span></td><td>Accountability can't be delegated</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--mute);margin-top:8px">Sample tasks for illustration.</p>
+</div></section>
+
+<style>
+.pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:12px;overflow:hidden;margin-top:20px}
+.pp div{padding:20px;background:#0b0b0b;color:#f2f2f2;border-right:1px solid #333}.pp div:last-child{border-right:0}
+.pp b{color:var(--mint);font-family:"Space Grotesk";font-size:20px;display:block;margin-bottom:6px}
+.pp p{font-size:14.5px;margin:0 0 10px;color:#ddd}.pp code{color:var(--mint);font-size:13px}
+@media(max-width:760px){.pp{grid-template-columns:1fr}.pp div{border-right:0;border-bottom:1px solid #333}}
+</style>
+<section id="description"><div class="wrap">
+  <h2>Description: bridge your intent and the AI's capabilities</h2>
+  <p>Treat it like briefing a smart colleague who knows nothing about your situation. Cover three layers:</p>
+  <div class="pp">
+    <div><b>Product</b><p>What you want out: format, length, audience, style, quality bar.</p><code>"A one-page brief for a CFO, 5 bullets, plain English."</code></div>
+    <div><b>Process</b><p>How to get there: steps, sources to use, what to consider first.</p><code>"First list risks, then rank by impact, then recommend."</code></div>
+    <div><b>Performance</b><p>How it should behave with you during the chat.</p><code>"Act as a sceptical reviewer. Challenge weak points; be concise."</code></div>
+  </div>
+</div></section>
+
+<style>
+.tech{counter-reset:t;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;padding:0;list-style:none}
+.tech li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px;border:1px solid var(--line);border-radius:10px}
+.tech li::before{counter-increment:t;content:counter(t);width:36px;height:36px;border-radius:50%;background:var(--mint);color:#0b0b0b;display:grid;place-items:center;font:700 16px "Space Grotesk"}
+.tech b{font-family:"Space Grotesk"}.tech p{margin:2px 0 0;font-size:14.5px;color:var(--mute)}
+.tip{margin-top:18px;padding:14px 16px;border-left:4px solid var(--mintink);background:var(--card);border-radius:0 8px 8px 0}
+@media(max-width:760px){.tech{grid-template-columns:1fr}}
+</style>
+<section id="prompting"><div class="wrap">
+  <h2>Effective prompting techniques</h2>
+  <p>The practical side of Description. None are magic words — they're just clear communication.</p>
+  <ol class="tech">
+    <li><div><b>Give context</b><p>Who it's for, why it matters, what you already know or tried.</p></div></li>
+    <li><div><b>Show examples</b><p>A sample of the style or format you want beats a paragraph describing it.</p></div></li>
+    <li><div><b>Specify constraints</b><p>Format, length, structure, what to include or leave out.</p></div></li>
+    <li><div><b>Break it into steps</b><p>Complex tasks go better as a sequence of smaller asks.</p></div></li>
+    <li><div><b>Ask it to think first</b><p>Have it reason or plan before answering — better on hard problems, and you can inspect the reasoning.</p></div></li>
+    <li><div><b>Set role, style &amp; tone</b><p>"You're an experienced solutions architect…" shapes depth and voice.</p></div></li>
+  </ol>
+  <div class="tip"><b>Bonus:</b> ask the AI to help write or improve your prompt — "What else do you need from me to do this well?"</div>
+</div></section>
+
+<style>
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.checks div{border-top:3px solid var(--ink);padding-top:12px}
+.checks ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+@media(max-width:760px){.checks{grid-template-columns:1fr}}
+</style>
+<section id="discernment"><div class="wrap">
+  <h2>Discernment: where Description shapes input, this shapes your response to output</h2>
+  <p>Read AI output like a reviewer, not a recipient. Your domain expertise is what makes this work.</p>
+  <div class="checks">
+    <div><h3>Product</h3><ul><li>Factually accurate? Check claims, numbers, citations</li><li>Relevant to the actual goal?</li><li>Coherent and right for the audience?</li></ul></div>
+    <div><h3>Process</h3><ul><li>Does the logic hold step to step?</li><li>Skipped steps, circular reasoning, lapses in attention?</li><li>Did it use the sources/method you asked for?</li></ul></div>
+    <div><h3>Performance</h3><ul><li>Followed your role and tone instructions?</li><li>Too agreeable? Did it push back when it should?</li><li>Helpful pace and detail?</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.cyc{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:20px 0}
+.cyc div{flex:1 1 180px;padding:16px;border-radius:10px;background:var(--card)}
+.cyc div:nth-child(odd){background:var(--mint);color:#0b0b0b}
+.cyc b{font-family:"Space Grotesk";display:block;font-size:17px}
+.cyc p{font-size:14px;margin:4px 0 0}
+</style>
+<section id="loop"><div class="wrap">
+  <h2>The Description–Discernment loop</h2>
+  <p>Good results rarely come from the first prompt. You iterate: describe, evaluate, refine, repeat.</p>
+  <div class="cyc">
+    <div><b>1 · Describe</b><p>Product, process, performance.</p></div>
+    <div><b>2 · Evaluate</b><p>What's right, what's off, and <i>why</i>?</p></div>
+    <div><b>3 · Diagnose</b><p>Was it my brief (unclear, missing context) or a model limit?</p></div>
+    <div><b>4 · Refine</b><p>Give targeted feedback, add examples, or restart fresh.</p></div>
+  </div>
+  <p>The second loop, <b>Delegation–Diligence</b>, works at the strategic level: what you choose to hand over determines what you must take responsibility for, and those responsibilities in turn shape what you delegate next time.</p>
+</div></section>
+
+<style>
+.dil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.dil div{padding:20px;border:1.5px solid var(--ink);border-radius:12px}
+.dil h3{margin-bottom:4px}.dil p{font-size:14.5px;margin:0}
+.stmt{margin-top:24px;padding:20px;background:#0b0b0b;color:#eee;border-radius:12px}
+.stmt b{color:var(--mint);font-family:"Space Grotesk"}
+@media(max-width:760px){.dil{grid-template-columns:1fr}}
+</style>
+<section id="diligence"><div class="wrap">
+  <h2>Diligence: you own what you do with AI</h2>
+  <div class="dil">
+    <div><h3>Creation</h3><p>Pick AI systems and inputs thoughtfully. Consider privacy, security, sensitive data (e.g. PHI, client data), and whether AI is ethical to use here at all.</p></div>
+    <div><h3>Transparency</h3><p>Be honest about AI's role with anyone who needs to know — clients, managers, readers, collaborators — according to the norms of your context.</p></div>
+    <div><h3>Deployment</h3><p>Before you share or ship, verify it. Once it goes out under your name, you're vouching for it.</p></div>
+  </div>
+  <div class="stmt"><b>Diligence statement:</b> a short note saying how AI was used in a piece of work. The course models it itself — its authors say Claude helped with structure, exercises, drafting and editing, while the humans wrote, decided and remain responsible for the content.</div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;min-height:150px;padding:18px;border-radius:12px;border:1.5px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:15px}
+.card:focus-visible{outline:3px solid var(--mintink);outline-offset:2px}
+.card small{color:var(--mute);font-size:13px}
+.card.on{background:var(--mint);color:#0b0b0b;border-color:var(--mint)}.card.on small{color:#333}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
+</style>
+<section id="check"><div class="wrap">
+  <h2>Self-check</h2>
+  <p>Tap a card to flip it.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.cheat{background:var(--mint);color:#0b0b0b}
+.cheat h2{color:#0b0b0b}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cg h3{font-size:18px}.cg p{font-size:14.5px;margin:0}
+@media(max-width:820px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.cg{grid-template-columns:1fr}}
+footer{padding:28px 0;font-size:13px;color:var(--mute)}
+footer a{color:var(--ink)}
+</style>
+<section id="cheat" class="cheat"><div class="wrap">
+  <h2>One-screen cheat sheet</h2>
+  <div class="cg">
+    <div><h3>Delegation</h3><p>Know the problem, know the platform, split the tasks. Keep accountability-heavy parts.</p></div>
+    <div><h3>Description</h3><p>Product + Process + Performance. Context, examples, constraints, steps, think-first, role.</p></div>
+    <div><h3>Discernment</h3><p>Check output, reasoning and behaviour. Plausible isn't proof.</p></div>
+    <div><h3>Diligence</h3><p>Safe tools &amp; data, say how AI helped, verify before you ship.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Summary notes based on the public course outline and framework handout (CC BY-NC-SA 4.0, Rick Dakan, Joseph Feller &amp; Anthropic). Take the full course and quiz at <a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations">Anthropic Academy</a>.</div></footer>
+
+<script>
+{
+const qs=[
+ ["What are the three modes of human–AI interaction?","Automation, Augmentation and Agency."],
+ ["Which mode means configuring AI to act on its own later?","Agency."],
+ ["Name the three sub-skills of Delegation.","Problem awareness, Platform awareness, Task delegation."],
+ ["\"Be a sceptical reviewer and push back\" is which kind of Description?","Performance description — how the AI behaves with you."],
+ ["Spotting circular reasoning in an answer is which Discernment?","Process discernment."],
+ ["Telling your client AI drafted part of a report is which Diligence?","Transparency diligence."],
+ ["Checking every figure before sending a deck is which Diligence?","Deployment diligence."],
+ ["What are the framework's two loops?","Description–Discernment (moment-to-moment craft) and Delegation–Diligence (strategic and ethical)."],
+ ["Why is a confident AI answer not proof?","Models can hallucinate: they generate plausible text, not verified fact."]
+];
+const el=document.getElementById('cards');
+el.innerHTML=qs.map((q,i)=>`<button class="card" data-i="${i}" aria-pressed="false"><span>${q[0]}</span><small>Tap to reveal</small></button>`).join('');
+el.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const i=+b.dataset.i,on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);b.innerHTML=on?`<span><b>${qs[i][1]}</b></span><small>${qs[i][0]}</small>`:`<span>${qs[i][0]}</span><small>Tap to reveal</small>`;});
+}
+</script>
+</body>
+</html>
